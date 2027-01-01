@@ -285,6 +285,46 @@ def summarize_matchup(
         "top_pick": top_pick,
     }
 
+def build_game_ai_pick(matchup: str, league: str, hot_players: list[dict[str, Any]]) -> str:
+    if not hot_players:
+        return "Ei 3+ pisteen ehdokkaita viimeisessä 3 ottelussa."
+
+    top = hot_players[:3]
+    best = top[0]
+    fallback = (
+        f"Nosto: {best['name']} ({best['team']}) – viim. 3 ottelua {best['recent_str']}, "
+        f"ixG {best['est_xg']}, SOG {best['sog']}, jääaika {best['avg_toi']}/o "
+        f"ja H2H {best['h2h_str']} (indeksi {best['pick_score']})."
+    )
+
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        return fallback
+
+    prompt = (
+        f"Valitse ottelusta {matchup} ({league}) täsmälleen yksi pelaaja, "
+        "jolla on vahvin tilastopohja vähintään yhden tehopisteen tekemiseen. "
+        "Kirjoita 1–2 napakkaa lausetta suomeksi perustellen viime pelien pisteillä, "
+        "ixG-maaliodottamalla, jääajalla ja H2H-saldoilla. Älä lupaa varmaa osumaa. "
+        "Ehdokkaat JSON-muodossa:\n" + json.dumps(top, ensure_ascii=False)
+    )
+    try:
+        url = (
+            "https://" + "https://googleapis.com"
+            + f"/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+        )
+        resp = SESSION.post(
+            url,
+            json={"contents": [{"parts": [{"text": prompt}]}]},
+            timeout=25,
+        )
+        resp.raise_for_status()
+        data = resp.json()
+        text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+        return text or fallback
+    except Exception:
+        return fallback
+
 
 def fetch_nhl_slate(now_hel: datetime, cache: dict[str, Any]) -> list[dict[str, Any]]:
     window_start = now_hel.replace(hour=16, minute=0, second=0, microsecond=0)
@@ -343,6 +383,8 @@ def fetch_nhl_slate(now_hel: datetime, cache: dict[str, Any]) -> list[dict[str, 
                 "matchup": f"{home} vs {away}",
                 "start_hel": start_hel.strftime("%d.%m. klo %H:%M"),
                 **summary,
+                "ai_pick": build_game_ai_pick(f"{home} vs {away}", "NHL", summary["hot_players"]),
+
             }
         )
     return results
@@ -427,6 +469,7 @@ def fetch_liiga_slate(now_hel: datetime, history: list[dict[str, Any]]) -> dict[
                 "matchup": f"{home} vs {away}",
                 "start_hel": start_hel.strftime("%d.%m. klo %H:%M"),
                 **summary,
+                "ai_pick": build_game_ai_pick(f"{home} vs {away}", "Liiga", summary["hot_players"]),
             }
         )
     return {"games": results, "note": ""}
