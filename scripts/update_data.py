@@ -115,10 +115,10 @@ def summarize_matchup(
     h2h_last3: list[dict[str, Any]],
 ) -> dict[str, Any]:
     recent: dict[str, dict[str, Any]] = {}
-    for games in (home_last3, away_last3):
+    for team_code, games in ((home, home_last3), (away, away_last3)):
         for g in games:
             for pid, p in g["players"].items():
-                if p["team"] not in (home, away):
+                if p["team"] != team_code:
                     continue
                 row = recent.setdefault(
                     pid,
@@ -141,6 +141,7 @@ def summarize_matchup(
                 row["toi_sec"] += p["toi_sec"]
                 row["gp"] += 1
                 row["log"].append(f"{p['goals']}+{p['assists']}")
+
 
     h2h_totals: dict[str, dict[str, Any]] = defaultdict(
         lambda: {"name": "", "team": "", "g": 0, "a": 0, "pts": 0, "gp": 0}
