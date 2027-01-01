@@ -116,7 +116,13 @@ def summarize_matchup(
 ) -> dict[str, Any]:
     recent: dict[str, dict[str, Any]] = {}
     for team_code, games in ((home, home_last3), (away, away_last3)):
+        seen_games: set[str] = set()
         for g in games:
+            gid = str(g.get("game_id", ""))
+            if gid in seen_games:
+                continue
+            seen_games.add(gid)
+            opp = g["away"] if g["home"] == team_code else g["home"]
             for pid, p in g["players"].items():
                 if p["team"] != team_code:
                     continue
@@ -140,7 +146,8 @@ def summarize_matchup(
                 row["sog"] += p["sog"]
                 row["toi_sec"] += p["toi_sec"]
                 row["gp"] += 1
-                row["log"].append(f"{p['goals']}+{p['assists']}")
+                row["log"].append(f"{opp} {p['goals']}+{p['assists']}")
+
 
 
     h2h_totals: dict[str, dict[str, Any]] = defaultdict(
@@ -216,15 +223,16 @@ def fetch_nhl_slate(now_hel: datetime, cache: dict[str, Any]) -> list[dict[str, 
     def get_finished_games(team: str) -> list[dict[str, Any]]:
         if team in team_schedules:
             return team_schedules[team]
-        games: list[dict[str, Any]] = list()
+        by_id: dict[str, dict[str, Any]] = {}
         for s_code in (prev_season, cur_season):
             data = get_json(f"{NHL_BASE}/club-schedule-season/{team}/{s_code}")
             for item in data.get("games", list()):
                 if item.get("gameType") == 2 and item.get("gameState") in ("OFF", "FINAL"):
-                    games.append(item)
-        games.sort(key=lambda x: x.get("gameDate", ""))
+                    by_id[str(item["id"])] = item
+        games = sorted(by_id.values(), key=lambda x: x.get("gameDate", ""))
         team_schedules[team] = games
         return games
+
 
     results = list()
     for start_hel, g in upcoming:
@@ -317,7 +325,9 @@ def fetch_liiga_slate(now_hel: datetime, history: list[dict[str, Any]]) -> dict[
     upcoming.sort(key=lambda x: x[0])
     next_day = upcoming[0][0].date()
     next_round = [x for x in upcoming if x[0].date() == next_day]
-    history.sort(key=lambda x: x["date"])
+    unique_history = {str(g.get("game_id")): g for g in history if g.get("game_id")}
+    history[:] = sorted(unique_history.values(), key=lambda x: x["date"])
+
 
     results = list()
     for start_hel, home, away in next_round:
