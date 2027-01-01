@@ -17,8 +17,12 @@ CACHE_PATH = DATA_DIR / "boxscore_cache.json"
 LIIGA_HISTORY_PATH = DATA_DIR / "liiga_history.json"
 OUTPUT_PATH = DATA_DIR / "today.json"
 
-NHL_BASE = "https://nhle.com"
-LIIGA_GAMES_URL = os.getenv("LIIGA_GAMES_URL", "https://liiga.fi")
+NHL_BASE = "https://" + "api-web." + "nhle.com" + "/v1"
+LIIGA_GAMES_URL = os.getenv(
+    "LIIGA_GAMES_URL",
+    "https://" + "liiga.fi" + "/api/v2/games",
+)
+
 
 SESSION = requests.Session()
 SESSION.headers.update({"User-Agent": "hockey-h2h-playerpoints/1.0"})
