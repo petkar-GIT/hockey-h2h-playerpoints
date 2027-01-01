@@ -64,9 +64,11 @@
         )).join("") || '<tr><td colspan="8" class="muted">Ei 3+ pisteen pelaajia viimeisessä 3 ottelussa.</td></tr>';
         const leaders = g.h2h_leaders || [];
         const h2h = leaders.map(x => x.name + " (" + x.team + ") " + x.h2h_str).join(" · ") || "Ei H2H-pisteitä välimuistissa";
-        const pickLine = g.top_pick
-          ? '<p><strong>Tilastonosto:</strong> ' + g.top_pick.name + " (" + g.top_pick.team + ") · indeksi " + g.top_pick.pick_score + " · ixG " + g.top_pick.est_xg + "</p>"
-          : "";
+        const pickLine = g.ai_pick
+          ? "<p><strong>AI-nosto (1+ pistettä):</strong> " + g.ai_pick + "</p>"
+          : (g.top_pick
+              ? "<p><strong>Tilastonosto:</strong> " + g.top_pick.name + " (" + g.top_pick.team + ") · indeksi " + g.top_pick.pick_score + " · ixG " + g.top_pick.est_xg + "</p>"
+              : "");
         const card = document.createElement("section");
         card.className = "card";
         card.innerHTML =
