@@ -1,1 +1,105 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>hockey-h2h-playerpoints</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 980px; margin: 2rem auto; padding: 0 1rem; background: #0f172a; color: #e2e8f0; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1rem; }
+    .tabs { display: flex; gap: .5rem; margin: 1.25rem 0; }
+    button { padding: .5rem 1rem; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; border-radius: 6px; cursor: pointer; }
+    button.active { background: #2563eb; border-color: #2563eb; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 1.25rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: .5rem; font-size: .92rem; }
+    th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid #334155; }
+    .muted { color: #94a3b8; font-size: .88rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>hockey-h2h-playerpoints</h1>
+    <span id="updated" class="muted">Ladataan...</span>
+  </header>
+  <div class="tabs">
+    <button id="tab-nhl" type="button" class="active">Seuraavan yön NHL</button>
+    <button id="tab-liiga" type="button">Seuraava Liiga-kierros</button>
+  </div>
+  <main id="content"></main>
+  <script>
+    let payload = null;
+    let mode = "nhl";
+
+    function render() {
+      const root = document.getElementById("content");
+      root.innerHTML = "";
+      if (!payload) return;
+      const games = payload[mode] || [];
+      if (mode === "liiga" && payload.liiga_note) {
+        const p = document.createElement("p");
+        p.className = "muted";
+        p.textContent = payload.liiga_note;
+        root.appendChild(p);
+      }
+      if (!games.length) {
+        const empty = document.createElement("p");
+        empty.className = "muted";
+        empty.textContent = "Ei otteluita näytettävänä tällä hetkellä.";
+        root.appendChild(empty);
+        return;
+      }
+      for (const g of games) {
+        const hot = g.hot_players || [];
+        const rows = hot.map(p => (
+          "<tr>" +
+            "<td><strong>" + p.name + "</strong> (" + p.team + ")</td>" +
+            "<td>" + p.recent_str + "</td>" +
+            "<td>" + p.log + "</td>" +
+            "<td>" + p.sog + "</td>" +
+            "<td>" + p.avg_toi + "</td>" +
+            "<td><strong>" + p.h2h_str + "</strong></td>" +
+          "</tr>"
+        )).join("") || '<tr><td colspan="6" class="muted">Ei 3+ pisteen pelaajia viimeisessä 3 ottelussa.</td></tr>';
+        const leaders = g.h2h_leaders || [];
+        const h2h = leaders.map(x => x.name + " (" + x.team + ") " + x.h2h_str).join(" · ") || "Ei H2H-pisteitä välimuistissa";
+        const card = document.createElement("section");
+        card.className = "card";
+        card.innerHTML =
+          "<h2>" + g.matchup + ' <span class="muted">(' + g.start_hel + ")</span></h2>" +
+          "<table><thead><tr><th>Pelaaja</th><th>Viim. 3</th><th>Pelikoht.</th><th>SOG</th><th>TOI/o</th><th>H2H (viim. 3)</th></tr></thead>" +
+          "<tbody>" + rows + "</tbody></table>" +
+          '<p class="muted"><strong>H2H-kärki:</strong> ' + h2h + "</p>";
+        root.appendChild(card);
+      }
+    }
+
+    document.getElementById("tab-nhl").onclick = function () {
+      mode = "nhl";
+      this.classList.add("active");
+      document.getElementById("tab-liiga").classList.remove("active");
+      render();
+    };
+    document.getElementById("tab-liiga").onclick = function () {
+      mode = "liiga";
+      this.classList.add("active");
+      document.getElementById("tab-nhl").classList.remove("active");
+      render();
+    };
+
+    fetch("./data/today.json?t=" + Date.now())
+      .then(r => {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(d => {
+        payload = d;
+        document.getElementById("updated").textContent = "Päivitetty: " + (d.updated_at || "");
+        render();
+      })
+      .catch(err => {
+        document.getElementById("updated").textContent = "Virhe data/today.json -latauksessa: " + err.message;
+      });
+  </script>
+</body>
+</html>
 
