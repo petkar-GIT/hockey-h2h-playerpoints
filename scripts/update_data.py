@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import os
 import time
+import math
 from collections import defaultdict
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -68,12 +69,74 @@ def nhl_season_code(dt: datetime) -> str:
     start_year = dt.year if dt.month >= 9 else dt.year - 1
     return f"{start_year}{start_year + 1}"
 
+SHOT_TYPE_FACTOR = {
+    "tip-in": 1.35,
+    "deflected": 1.30,
+    "backhand": 1.08,
+    "wrist": 1.00,
+    "snap": 1.00,
+    "slap": 0.82,
+    "wraparound": 0.95,
+}
+
+
+def clock_to_sec(clock: str | None) -> int:
+    if not clock or ":" not in clock:
+        return 0
+    mins, secs = clock.split(":", 1)
+    return int(mins) * 60 + int(secs)
+
+
+def fetch_nhl_player_xg(game_id: int) -> dict[str, float]:
+    pbp = get_json(f"{NHL_BASE}/gamecenter/{game_id}/play-by-play")
+    xg_by_player: dict[str, float] = defaultdict(float)
+    prev_shot: tuple[int, int, Any] | None = None
+
+    for ev in pbp.get("plays", list()):
+        kind = ev.get("typeDescKey")
+        if kind not in ("shot-on-goal", "missed-shot", "goal"):
+            continue
+        det = ev.get("details", {})
+        if "xCoord" not in det or "yCoord" not in det:
+            continue
+        pid = det.get("scoringPlayerId") if kind == "goal" else det.get("shootingPlayerId")
+        if not pid:
+            continue
+
+        period = int(ev.get("periodDescriptor", {}).get("number", 0))
+        elapsed = clock_to_sec(ev.get("timeInPeriod"))
+        team_id = det.get("eventOwnerTeamId")
+        is_rebound = (
+            prev_shot is not None
+            and prev_shot[0] == period
+            and prev_shot[2] == team_id
+            and 0 <= (elapsed - prev_shot[1]) <= 3
+        )
+        prev_shot = (period, elapsed, team_id)
+
+        x = float(det["xCoord"])
+        y = float(det["yCoord"])
+        goal_x = 89.0 if x >= 0 else -89.0
+        dist = math.hypot(goal_x - x, y)
+        angle = math.degrees(math.atan2(abs(y), max(abs(goal_x - x), 0.1)))
+
+        logit = -0.75 - 0.068 * dist - 0.015 * angle
+        prob = 1.0 / (1.0 + math.exp(-logit))
+        prob *= SHOT_TYPE_FACTOR.get(det.get("shotType", "wrist"), 1.0)
+        if is_rebound:
+            prob *= 1.45
+        xg_by_player[str(pid)] += min(max(prob, 0.01), 0.65)
+
+    return {k: round(v, 3) for k, v in xg_by_player.items()}
+
+
 def extract_nhl_boxscore(game_id: int, cache: dict[str, Any]) -> dict[str, Any]:
     key = str(game_id)
     if key in cache:
         return cache[key]
 
     raw = get_json(f"{NHL_BASE}/gamecenter/{game_id}/boxscore")
+    xg_map = fetch_nhl_player_xg(game_id)
     players: dict[str, dict[str, Any]] = {}
     stats_by_team = raw.get("playerByGameStats", {})
 
@@ -94,6 +157,7 @@ def extract_nhl_boxscore(game_id: int, cache: dict[str, Any]) -> dict[str, Any]:
                     "points": int(p.get("points", 0)),
                     "sog": int(p.get("sog", 0)),
                     "toi_sec": parse_toi_seconds(p.get("toi")),
+                    "xg": xg_map.get(pid, 0.0)
                 }
 
     parsed = {
