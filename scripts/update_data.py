@@ -29,9 +29,15 @@ SESSION.headers.update({"User-Agent": "hockey-h2h-playerpoints/1.0"})
 
 
 def load_json(path: Path, default: Any) -> Any:
-    if path.exists():
-        return json.loads(path.read_text(encoding="utf-8"))
-    return default
+    if not path.exists():
+        return default
+    raw = path.read_text(encoding="utf-8").strip()
+    if not raw:
+        return default
+    try:
+        return json.loads(raw)
+    except json.JSONDecodeError:
+        return default
 
 
 def save_json(path: Path, payload: Any) -> None:
