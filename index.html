@@ -5,75 +5,307 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>hockey-h2h-playerpoints</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 980px; margin: 2rem auto; padding: 0 1rem; background: #0f172a; color: #e2e8f0; }
-    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1rem; }
-    .tabs { display: flex; gap: .5rem; margin: 1.25rem 0; }
-    button { padding: .5rem 1rem; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; border-radius: 6px; cursor: pointer; }
-    button.active { background: #2563eb; border-color: #2563eb; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 1.25rem; }
-    table { width: 100%; border-collapse: collapse; margin-top: .5rem; font-size: .92rem; }
-    th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid #334155; }
-    .muted { color: #94a3b8; font-size: .88rem; }
-        details.guide { background: #1e293b; border: 1px solid #334155; border-radius: 10px; margin: 0 0 1.25rem; }
-    details.guide summary { cursor: pointer; padding: .75rem 1.25rem; font-weight: 600; color: #e2e8f0; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    :root {
+      --bg: #070d19;
+      --surface: #111b2e;
+      --surface-soft: #17243d;
+      --border: #243554;
+      --text: #e8eef9;
+      --muted: #93a4c3;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --gold: #fbbf24;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 1rem .85rem 3rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+      background: radial-gradient(circle at top right, #132544 0%, var(--bg) 48%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .wrap { max-width: 1040px; margin: 0 auto; }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: .6rem 1rem;
+      padding: 1rem 1.15rem;
+      background: rgba(17, 27, 46, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: .9rem;
+    }
+
+    .brand { display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.15rem, 3.6vw, 1.55rem);
+      letter-spacing: -0.02em;
+      word-break: break-word;
+    }
+    .subtitle { color: var(--muted); font-size: .82rem; }
+
+    .updated-pill {
+      font-size: .78rem;
+      color: #bfdbfe;
+      background: var(--accent-soft);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      padding: .32rem .68rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: .35rem;
+      border-radius: 12px;
+      margin-bottom: .9rem;
+    }
+
+    button.tab {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: .9rem;
+      padding: .65rem .75rem;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    button.tab.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+    }
+    details.guide {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+
+    details.guide summary {
+      cursor: pointer;
+      padding: .75rem 1.05rem;
+      font-weight: 600;
+      font-size: .9rem;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
     details.guide summary::-webkit-details-marker { display: none; }
-    details.guide summary::after { content: "Avaa"; font-size: .82rem; font-weight: 400; color: #94a3b8; }
+    details.guide summary::after { content: "Avaa"; font-size: .78rem; color: #93c5fd; }
     details.guide[open] summary::after { content: "Sulje"; }
-    .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .85rem 1.25rem; padding: .25rem 1.25rem 1.15rem; border-top: 1px solid #334155; font-size: .88rem; }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: .75rem 1.1rem;
+      padding: .75rem 1.05rem 1rem;
+      border-top: 1px solid var(--border);
+      font-size: .84rem;
+    }
     .guide-item strong { color: #93c5fd; display: block; margin-bottom: .15rem; }
     .guide-item span { color: #cbd5e1; line-height: 1.4; }
-    .guide-note { grid-column: 1 / -1; margin: .25rem 0 0; color: #94a3b8; font-size: .82rem; }
+    .guide-note { grid-column: 1 / -1; margin: .15rem 0 0; color: var(--muted); font-size: .78rem; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+    }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: .4rem .75rem;
+      margin-bottom: .75rem;
+    }
+    .card-head h2 { margin: 0; font-size: 1.1rem; }
+    .time-badge {
+      font-size: .78rem;
+      color: var(--muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: .22rem .58rem;
+      border-radius: 999px;
+    }
+
+    .pick-box {
+      margin: 0 0 .9rem;
+      padding: .75rem .9rem;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.16), rgba(30, 58, 138, 0.22));
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      font-size: .88rem;
+      line-height: 1.48;
+      color: #dbeafe;
+    }
+    .pick-box strong { color: var(--gold); }
+
+    table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+    th, td { text-align: left; padding: .55rem .5rem; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: .76rem; text-transform: uppercase; letter-spacing: .04em; }
+    tbody tr:last-child td { border-bottom: 0; }
+
+    .team-tag {
+      display: inline-block;
+      margin-left: .3rem;
+      padding: .1rem .4rem;
+      font-size: .72rem;
+      font-weight: 600;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      color: #93c5fd;
+      border: 1px solid var(--border);
+    }
+
+    .score-pill {
+      display: inline-block;
+      padding: .16rem .5rem;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: #fde68a;
+      font-weight: 700;
+      font-size: .82rem;
+    }
+
+    .h2h-footer {
+      margin: .8rem 0 0;
+      padding-top: .7rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .82rem;
+      line-height: 1.45;
+    }
+    .h2h-footer strong { color: var(--text); }
+    .muted { color: var(--muted); font-size: .86rem; }
+
+    @media (max-width: 700px) {
+      .card { padding: .9rem; }
+      table, tbody { display: block; width: 100%; }
+      thead { display: none; }
+      tbody tr {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: .5rem .6rem;
+        background: var(--surface-soft);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: .75rem;
+        margin-bottom: .65rem;
+      }
+      tbody tr:last-child { margin-bottom: 0; }
+      tbody tr.empty-row { display: block; text-align: center; }
+      td {
+        display: flex;
+        flex-direction: column;
+        gap: .14rem;
+        padding: 0;
+        border: 0;
+        min-width: 0;
+        font-size: .86rem;
+        word-break: break-word;
+      }
+      td::before {
+        content: attr(data-label);
+        font-size: .68rem;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      td.col-player {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: .45rem;
+        border-bottom: 1px solid var(--border);
+        font-size: .95rem;
+      }
+      td.col-player::before { display: none; }
+      td.col-log { grid-column: 1 / -1; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1>hockey-h2h-playerpoints</h1>
-    <span id="updated" class="muted">Ladataan...</span>
-  </header>
-  <div class="tabs">
-    <button id="tab-nhl" type="button" class="active">Seuraavan yön NHL</button>
-    <button id="tab-liiga" type="button">Seuraava Liiga-kierros</button>
-  </div>
-    <details class="guide">
-    <summary>Tilastojen selitykset</summary>
-    <div class="guide-grid">
-      <div class="guide-item">
-        <strong>Viim. 3</strong>
-        <span>Pelaajan maalit, syötöt ja tehopisteet (M+S=P) joukkueen kolmesta edellisestä ottelusta. Listalle nousevat vähintään 3 pistettä tehneet pelaajat.</span>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <h1>hockey-h2h-playerpoints</h1>
+        <span class="subtitle">3 pelin vire (3+ p), ixG &amp; keskinäiset kohtaamiset</span>
       </div>
-      <div class="guide-item">
-        <strong>Pelikoht.</strong>
-        <span>Ottelukohtaiset tehot (M+S) ja vastustaja jokaisesta pelatusta ottelusta kolmen edellisen pelin jaksolla.</span>
-      </div>
-      <div class="guide-item">
-        <strong>SOG</strong>
-        <span>Maalia kohti menneiden laukausten yhteismäärä samoilta kolmelta edelliseltä ottelulta.</span>
-      </div>
-      <div class="guide-item">
-        <strong>ixG</strong>
-        <span>Henkilökohtainen maaliodottama kolmelta edelliseltä peliltä. NHL:ssä lasketaan laukausten sijainnista, kulmasta, tyypistä ja 3 s paluukiekoista; Liigassa karkea arvio SOG × 0,10.</span>
-      </div>
-      <div class="guide-item">
-        <strong>TOI/o</strong>
-        <span>Keskimääräinen jääaika (min:sek) per pelattu ottelu kolmen edellisen pelin ajalta.</span>
-      </div>
-      <div class="guide-item">
-        <strong>H2H (viim. 3)</strong>
-        <span>Tehopisteet (M+S=P) joukkueiden kolmesta tuoreimmasta keskinäisestä runkosarjakohtaamisesta.</span>
-      </div>
-      <div class="guide-item">
-        <strong>Indeksi</strong>
-        <span>Oma vertailuluku: (ixG/o × 4,5) + (SOG/o × 0,8) + (jääaika min × 0,30) + (viim. 3 p × 0,9) + (H2H p × 1,1).</span>
-      </div>
-      <div class="guide-item">
-        <strong>AI-nosto</strong>
-        <span>Ottelun kärkiehdokkaan lyhyt tiivistelmä tilastojen pohjalta.</span>
-      </div>
-      <p class="guide-note">Yksittäisessä jääkiekko-ottelussa sattuman osuus on aina suuri, joten luvut kuvaavat vastuuta, maalipaikkoja ja keskinäistä historiaa eivätkä takaa pistettä.</p>
-    </div>
-  </details>
+      <span id="updated" class="updated-pill">Ladataan...</span>
+    </header>
 
-  <main id="content"></main>
+    <div class="tabs">
+      <button id="tab-nhl" type="button" class="tab active">Seuraavan yön NHL</button>
+      <button id="tab-liiga" type="button" class="tab">Seuraava Liiga-kierros</button>
+    </div>
+
+    <details class="guide">
+      <summary>Tilastojen selitykset</summary>
+      <div class="guide-grid">
+        <div class="guide-item">
+          <strong>Viim. 3</strong>
+          <span>Pelaajan maalit, syötöt ja tehopisteet (M+S=P) joukkueen kolmesta edellisestä ottelusta. Listalle nousevat vähintään 3 pistettä tehneet pelaajat.</span>
+        </div>
+        <div class="guide-item">
+          <strong>Pelikoht.</strong>
+          <span>Ottelukohtaiset tehot (M+S) ja vastustaja jokaisesta pelatusta ottelusta kolmen edellisen pelin jaksolla.</span>
+        </div>
+        <div class="guide-item">
+          <strong>SOG</strong>
+          <span>Maalia kohti menneiden laukausten yhteismäärä samoilta kolmelta edelliseltä ottelulta.</span>
+        </div>
+        <div class="guide-item">
+          <strong>ixG</strong>
+          <span>Henkilökohtainen maaliodottama kolmelta edelliseltä peliltä. NHL:ssä lasketaan laukausten sijainnista, kulmasta, tyypistä ja 3 s paluukiekoista; Liigassa karkea arvio SOG × 0,10.</span>
+        </div>
+        <div class="guide-item">
+          <strong>TOI/o</strong>
+          <span>Keskimääräinen jääaika (min:sek) per pelattu ottelu kolmen edellisen pelin ajalta.</span>
+        </div>
+        <div class="guide-item">
+          <strong>H2H (viim. 3)</strong>
+          <span>Tehopisteet (M+S=P) joukkueiden kolmesta tuoreimmasta keskinäisestä runkosarjakohtaamisesta.</span>
+        </div>
+        <div class="guide-item">
+          <strong>Indeksi</strong>
+          <span>Oma vertailuluku: (ixG/o × 4,5) + (SOG/o × 0,8) + (jääaika min × 0,30) + (viim. 3 p × 0,9) + (H2H p × 1,1).</span>
+        </div>
+        <div class="guide-item">
+          <strong>AI-nosto</strong>
+          <span>Ottelun kärkiehdokkaan lyhyt tiivistelmä tilastojen pohjalta.</span>
+        </div>
+        <p class="guide-note">Yksittäisessä jääkiekko-ottelussa sattuman osuus on aina suuri, joten luvut kuvaavat vastuuta, maalipaikkoja ja keskinäistä historiaa eivätkä takaa pistettä.</p>
+      </div>
+    </details>
+
+    <main id="content"></main>
+  </div>
   <script>
     let payload = null;
     let mode = "nhl";
@@ -82,7 +314,7 @@
       const root = document.getElementById("content");
       root.innerHTML = "";
       if (!payload) return;
-      const games = payload[mode] || [];
+      const games = payload[mode] || new Array();
       if (mode === "liiga" && payload.liiga_note) {
         const p = document.createElement("p");
         p.className = "muted";
@@ -97,37 +329,38 @@
         return;
       }
       for (const g of games) {
-        const hot = g.hot_players || [];
+        const hot = g.hot_players || new Array();
         const rows = hot.map(p => (
           "<tr>" +
-            "<td><strong>" + p.name + "</strong> (" + p.team + ")</td>" +
-            "<td>" + p.recent_str + "</td>" +
-            "<td>" + p.log + "</td>" +
-            "<td>" + p.sog + "</td>" +
-            "<td>" + p.est_xg + "</td>" +
-            "<td>" + p.avg_toi + "</td>" +
-            "<td><strong>" + p.h2h_str + "</strong></td>" +
-            "<td><strong>" + p.pick_score + "</strong></td>" +
+            '<td class="col-player"><strong>' + p.name + '</strong><span class="team-tag">' + p.team + "</span></td>" +
+            '<td data-label="Viim. 3"><strong>' + p.recent_str + "</strong></td>" +
+            '<td data-label="SOG">' + p.sog + "</td>" +
+            '<td data-label="ixG">' + p.est_xg + "</td>" +
+            '<td data-label="TOI/o">' + p.avg_toi + "</td>" +
+            '<td data-label="H2H (3)"><strong>' + p.h2h_str + "</strong></td>" +
+            '<td data-label="Indeksi"><span class="score-pill">' + p.pick_score + "</span></td>" +
+            '<td class="col-log" data-label="Pelikoht.">' + p.log + "</td>" +
           "</tr>"
-        )).join("") || '<tr><td colspan="8" class="muted">Ei 3+ pisteen pelaajia viimeisessä 3 ottelussa.</td></tr>';
-        const leaders = g.h2h_leaders || [];
+        )).join("") || '<tr class="empty-row"><td colspan="8" class="muted">Ei 3+ pisteen pelaajia viimeisessä 3 ottelussa.</td></tr>';
+
+        const leaders = g.h2h_leaders || new Array();
         const h2h = leaders.map(x => x.name + " (" + x.team + ") " + x.h2h_str).join(" · ") || "Ei H2H-pisteitä välimuistissa";
         const pickLine = g.ai_pick
-          ? "<p><strong>AI-nosto (1+ pistettä):</strong> " + g.ai_pick + "</p>"
+          ? '<p class="pick-box"><strong>AI-nosto (1+ pistettä):</strong> ' + g.ai_pick + "</p>"
           : (g.top_pick
-              ? "<p><strong>Tilastonosto:</strong> " + g.top_pick.name + " (" + g.top_pick.team + ") · indeksi " + g.top_pick.pick_score + " · ixG " + g.top_pick.est_xg + "</p>"
+              ? '<p class="pick-box"><strong>Tilastonosto:</strong> ' + g.top_pick.name + " (" + g.top_pick.team + ") · indeksi " + g.top_pick.pick_score + " · ixG " + g.top_pick.est_xg + "</p>"
               : "");
+
         const card = document.createElement("section");
         card.className = "card";
         card.innerHTML =
-          "<h2>" + g.matchup + ' <span class="muted">(' + g.start_hel + ")</span></h2>" +
+          '<div class="card-head"><h2>' + g.matchup + '</h2><span class="time-badge">' + g.start_hel + "</span></div>" +
           pickLine +
-          "<table><thead><tr><th>Pelaaja</th><th>Viim. 3</th><th>Pelikoht.</th><th>SOG</th><th>ixG</th><th>TOI/o</th><th>H2H (viim. 3)</th><th>Indeksi</th></tr></thead>" +
+          "<table><thead><tr><th>Pelaaja</th><th>Viim. 3</th><th>SOG</th><th>ixG</th><th>TOI/o</th><th>H2H (viim. 3)</th><th>Indeksi</th><th>Pelikoht.</th></tr></thead>" +
           "<tbody>" + rows + "</tbody></table>" +
-          '<p class="muted"><strong>H2H-kärki:</strong> ' + h2h + "</p>";
+          '<p class="h2h-footer"><strong>H2H-kärki:</strong> ' + h2h + "</p>";
         root.appendChild(card);
       }
-
     }
 
     document.getElementById("tab-nhl").onclick = function () {
@@ -154,9 +387,8 @@
         render();
       })
       .catch(err => {
-        document.getElementById("updated").textContent = "Virhe data/today.json -latauksessa: " + err.message;
+        document.getElementById("updated").textContent = "Virhe: " + err.message;
       });
   </script>
 </body>
 </html>
-
