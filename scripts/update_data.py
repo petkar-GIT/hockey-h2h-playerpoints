@@ -1,1 +1,350 @@
+from __future__ import annotations
 
+import json
+import os
+import time
+from collections import defaultdict
+from datetime import datetime, timedelta
+from pathlib import Path
+from typing import Any
+from zoneinfo import ZoneInfo
+
+import requests
+
+HELSINKI = ZoneInfo("Europe/Helsinki")
+DATA_DIR = Path("data")
+CACHE_PATH = DATA_DIR / "boxscore_cache.json"
+LIIGA_HISTORY_PATH = DATA_DIR / "liiga_history.json"
+OUTPUT_PATH = DATA_DIR / "today.json"
+
+NHL_BASE = "https://nhle.com"
+LIIGA_GAMES_URL = os.getenv("LIIGA_GAMES_URL", "https://liiga.fi")
+
+SESSION = requests.Session()
+SESSION.headers.update({"User-Agent": "hockey-h2h-playerpoints/1.0"})
+
+
+def load_json(path: Path, default: Any) -> Any:
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    return default
+
+
+def save_json(path: Path, payload: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def get_json(url: str, params: dict[str, Any] | None = None) -> Any:
+    time.sleep(0.3)
+    resp = SESSION.get(url, params=params, timeout=20)
+    resp.raise_for_status()
+    return resp.json()
+
+
+def parse_toi_seconds(toi: str | None) -> int:
+    if not toi or ":" not in toi:
+        return 0
+    mins, secs = toi.split(":", 1)
+    return int(mins) * 60 + int(secs)
+
+
+def format_toi(seconds: float) -> str:
+    whole = int(round(seconds))
+    return f"{whole // 60}:{whole % 60:02d}"
+
+
+def nhl_season_code(dt: datetime) -> str:
+    start_year = dt.year if dt.month >= 9 else dt.year - 1
+    return f"{start_year}{start_year + 1}"
+
+def extract_nhl_boxscore(game_id: int, cache: dict[str, Any]) -> dict[str, Any]:
+    key = str(game_id)
+    if key in cache:
+        return cache[key]
+
+    raw = get_json(f"{NHL_BASE}/gamecenter/{game_id}/boxscore")
+    players: dict[str, dict[str, Any]] = {}
+    stats_by_team = raw.get("playerByGameStats", {})
+
+    for side in ("homeTeam", "awayTeam"):
+        team_abbrev = raw.get(side, {}).get("abbrev", "")
+        side_stats = stats_by_team.get(side, {})
+        for group in ("forwards", "defense"):
+            for p in side_stats.get(group, []):
+                pid = str(p["playerId"])
+                name_obj = p.get("name", {})
+                name = name_obj.get("default", pid) if isinstance(name_obj, dict) else str(name_obj)
+                players[pid] = {
+                    "player_id": pid,
+                    "name": name,
+                    "team": team_abbrev,
+                    "goals": int(p.get("goals", 0)),
+                    "assists": int(p.get("assists", 0)),
+                    "points": int(p.get("points", 0)),
+                    "sog": int(p.get("sog", 0)),
+                    "toi_sec": parse_toi_seconds(p.get("toi")),
+                }
+
+    parsed = {
+        "game_id": game_id,
+        "date": raw.get("gameDate", ""),
+        "home": raw.get("homeTeam", {}).get("abbrev", ""),
+        "away": raw.get("awayTeam", {}).get("abbrev", ""),
+        "players": players,
+    }
+    cache[key] = parsed
+    return parsed
+
+
+def summarize_matchup(
+    home: str,
+    away: str,
+    home_last3: list[dict[str, Any]],
+    away_last3: list[dict[str, Any]],
+    h2h_last3: list[dict[str, Any]],
+) -> dict[str, Any]:
+    recent: dict[str, dict[str, Any]] = {}
+    for games in (home_last3, away_last3):
+        for g in games:
+            for pid, p in g["players"].items():
+                if p["team"] not in (home, away):
+                    continue
+                row = recent.setdefault(
+                    pid,
+                    {
+                        "name": p["name"],
+                        "team": p["team"],
+                        "g": 0,
+                        "a": 0,
+                        "pts": 0,
+                        "sog": 0,
+                        "toi_sec": 0,
+                        "gp": 0,
+                        "log": list(),
+                    },
+                )
+                row["g"] += p["goals"]
+                row["a"] += p["assists"]
+                row["pts"] += p["points"]
+                row["sog"] += p["sog"]
+                row["toi_sec"] += p["toi_sec"]
+                row["gp"] += 1
+                row["log"].append(f"{p['goals']}+{p['assists']}")
+
+    h2h_totals: dict[str, dict[str, Any]] = defaultdict(
+        lambda: {"name": "", "team": "", "g": 0, "a": 0, "pts": 0, "gp": 0}
+    )
+    for g in h2h_last3:
+        for pid, p in g["players"].items():
+            row = h2h_totals[pid]
+            row["name"] = p["name"]
+            row["team"] = p["team"]
+            row["g"] += p["goals"]
+            row["a"] += p["assists"]
+            row["pts"] += p["points"]
+            row["gp"] += 1
+
+    hot_players = list()
+    for pid, row in recent.items():
+        if row["pts"] >= 3:
+            h2h = h2h_totals.get(pid, {"g": 0, "a": 0, "pts": 0, "gp": 0})
+            avg_toi = row["toi_sec"] / row["gp"] if row["gp"] else 0
+            hot_players.append(
+                {
+                    "name": row["name"],
+                    "team": row["team"],
+                    "recent_str": f"{row['g']}+{row['a']}={row['pts']}",
+                    "pts": row["pts"],
+                    "log": ", ".join(row["log"]),
+                    "sog": row["sog"],
+                    "avg_toi": format_toi(avg_toi),
+                    "h2h_str": f"{h2h['g']}+{h2h['a']}={h2h['pts']}",
+                    "h2h_pts": h2h["pts"],
+                }
+            )
+
+    hot_players.sort(key=lambda x: (x["pts"], x["h2h_pts"], x["sog"]), reverse=True)
+    h2h_leaders = sorted(
+        [
+            {
+                "name": v["name"],
+                "team": v["team"],
+                "h2h_str": f"{v['g']}+{v['a']}={v['pts']}",
+                "pts": v["pts"],
+                "gp": v["gp"],
+            }
+            for v in h2h_totals.values()
+            if v["pts"] > 0
+        ],
+        key=lambda x: (x["pts"], x["gp"]),
+        reverse=True,
+    )[:5]
+
+    return {"hot_players": hot_players, "h2h_leaders": h2h_leaders}
+def fetch_nhl_slate(now_hel: datetime, cache: dict[str, Any]) -> list[dict[str, Any]]:
+    window_start = now_hel.replace(hour=16, minute=0, second=0, microsecond=0)
+    window_end = window_start + timedelta(hours=20)
+    query_date = now_hel.strftime("%Y-%m-%d")
+    sched = get_json(f"{NHL_BASE}/schedule/{query_date}")
+
+    upcoming = list()
+    for day in sched.get("gameWeek", list()):
+        for g in day.get("games", list()):
+            start_utc = g.get("startTimeUTC")
+            if not start_utc:
+                continue
+            start_hel = datetime.fromisoformat(start_utc.replace("Z", "+00:00")).astimezone(HELSINKI)
+            if window_start <= start_hel <= window_end:
+                upcoming.append((start_hel, g))
+
+    cur_season = nhl_season_code(now_hel)
+    prev_season = nhl_season_code(now_hel - timedelta(days=365))
+    team_schedules: dict[str, list[dict[str, Any]]] = {}
+
+    def get_finished_games(team: str) -> list[dict[str, Any]]:
+        if team in team_schedules:
+            return team_schedules[team]
+        games: list[dict[str, Any]] = list()
+        for s_code in (prev_season, cur_season):
+            data = get_json(f"{NHL_BASE}/club-schedule-season/{team}/{s_code}")
+            for item in data.get("games", list()):
+                if item.get("gameType") == 2 and item.get("gameState") in ("OFF", "FINAL"):
+                    games.append(item)
+        games.sort(key=lambda x: x.get("gameDate", ""))
+        team_schedules[team] = games
+        return games
+
+    results = list()
+    for start_hel, g in upcoming:
+        home = g["homeTeam"]["abbrev"]
+        away = g["awayTeam"]["abbrev"]
+        home_games = get_finished_games(home)
+        away_games = get_finished_games(away)
+
+        home_last3 = [extract_nhl_boxscore(x["id"], cache) for x in home_games[-3:]]
+        away_last3 = [extract_nhl_boxscore(x["id"], cache) for x in away_games[-3:]]
+        h2h_ids = [
+            x["id"]
+            for x in home_games
+            if {x["homeTeam"]["abbrev"], x["awayTeam"]["abbrev"]} == {home, away}
+        ][-3:]
+        h2h_last3 = [extract_nhl_boxscore(gid, cache) for gid in h2h_ids]
+
+        summary = summarize_matchup(home, away, home_last3, away_last3, h2h_last3)
+        results.append(
+            {
+                "league": "NHL",
+                "matchup": f"{home} vs {away}",
+                "start_hel": start_hel.strftime("%d.%m. klo %H:%M"),
+                **summary,
+            }
+        )
+    return results
+def fetch_liiga_slate(now_hel: datetime, history: list[dict[str, Any]]) -> dict[str, Any]:
+    season_start = now_hel.year if now_hel.month >= 8 else now_hel.year - 1
+    try:
+        raw_games = get_json(
+            LIIGA_GAMES_URL,
+            params={"tournament": "runkosarja", "season": season_start},
+        )
+    except Exception as exc:
+        return {"games": list(), "note": f"Liigan rajapintakutsu epäonnistui: {exc}"}
+
+    if not isinstance(raw_games, list):
+        return {"games": list(), "note": "Tarkista LIIGA_GAMES_URL-vastauksen rakenne."}
+
+    known_ids = {str(g.get("game_id")) for g in history}
+    upcoming = list()
+    for g in raw_games:
+        start_raw = g.get("start")
+        if not start_raw:
+            continue
+        start_hel = datetime.fromisoformat(start_raw.replace("Z", "+00:00")).astimezone(HELSINKI)
+        ended = bool(g.get("ended"))
+        home = g.get("homeTeam", {}).get("teamName", "")
+        away = g.get("awayTeam", {}).get("teamName", "")
+        gid = str(g.get("id", ""))
+
+        if ended and gid and gid not in known_ids:
+            detail = get_json(f"{LIIGA_GAMES_URL}/{season_start}/{gid}")
+            players: dict[str, dict[str, Any]] = {}
+            for side_key, team_name in (("homeTeam", home), ("awayTeam", away)):
+                for p in detail.get(side_key, {}).get("players", list()):
+                    pid = str(p.get("id", p.get("playerId", "")))
+                    if not pid:
+                        continue
+                    goals = int(p.get("goals", 0))
+                    assists = int(p.get("assists", 0))
+                    name = f"{p.get('firstName', '')} {p.get('lastName', '')}".strip() or pid
+                    players[pid] = {
+                        "player_id": pid,
+                        "name": name,
+                        "team": team_name,
+                        "goals": goals,
+                        "assists": assists,
+                        "points": goals + assists,
+                        "sog": int(p.get("shots", 0)),
+                        "toi_sec": int(p.get("timeOnIce", 0)),
+                    }
+            history.append(
+                {
+                    "game_id": gid,
+                    "date": start_hel.strftime("%Y-%m-%d"),
+                    "home": home,
+                    "away": away,
+                    "players": players,
+                }
+            )
+            known_ids.add(gid)
+        elif not ended and start_hel >= now_hel - timedelta(hours=1):
+            upcoming.append((start_hel, home, away))
+
+    if not upcoming:
+        return {"games": list(), "note": "Ei tulevia Liiga-otteluita haetussa erässä."}
+
+    upcoming.sort(key=lambda x: x[0])
+    next_day = upcoming[0][0].date()
+    next_round = [x for x in upcoming if x[0].date() == next_day]
+    history.sort(key=lambda x: x["date"])
+
+    results = list()
+    for start_hel, home, away in next_round:
+        h_last3 = [g for g in history if home in (g["home"], g["away"])][-3:]
+        a_last3 = [g for g in history if away in (g["home"], g["away"])][-3:]
+        h2h_last3 = [g for g in history if {g["home"], g["away"]} == {home, away}][-3:]
+        summary = summarize_matchup(home, away, h_last3, a_last3, h2h_last3)
+        results.append(
+            {
+                "league": "Liiga",
+                "matchup": f"{home} vs {away}",
+                "start_hel": start_hel.strftime("%d.%m. klo %H:%M"),
+                **summary,
+            }
+        )
+    return {"games": results, "note": ""}
+
+
+def main() -> None:
+    now_hel = datetime.now(HELSINKI)
+    cache = load_json(CACHE_PATH, {})
+    liiga_history = load_json(LIIGA_HISTORY_PATH, list())
+
+    nhl_games = fetch_nhl_slate(now_hel, cache)
+    liiga_payload = fetch_liiga_slate(now_hel, liiga_history)
+
+    save_json(CACHE_PATH, cache)
+    save_json(LIIGA_HISTORY_PATH, liiga_history)
+    save_json(
+        OUTPUT_PATH,
+        {
+            "updated_at": now_hel.strftime("%d.%m.%Y klo %H:%M EET"),
+            "nhl": nhl_games,
+            "liiga": liiga_payload["games"],
+            "liiga_note": liiga_payload["note"],
+        },
+    )
+
+
+if __name__ == "__main__":
+    main()
