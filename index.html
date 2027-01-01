@@ -14,6 +14,15 @@
     table { width: 100%; border-collapse: collapse; margin-top: .5rem; font-size: .92rem; }
     th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid #334155; }
     .muted { color: #94a3b8; font-size: .88rem; }
+        details.guide { background: #1e293b; border: 1px solid #334155; border-radius: 10px; margin: 0 0 1.25rem; }
+    details.guide summary { cursor: pointer; padding: .75rem 1.25rem; font-weight: 600; color: #e2e8f0; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    details.guide summary::-webkit-details-marker { display: none; }
+    details.guide summary::after { content: "Avaa"; font-size: .82rem; font-weight: 400; color: #94a3b8; }
+    details.guide[open] summary::after { content: "Sulje"; }
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .85rem 1.25rem; padding: .25rem 1.25rem 1.15rem; border-top: 1px solid #334155; font-size: .88rem; }
+    .guide-item strong { color: #93c5fd; display: block; margin-bottom: .15rem; }
+    .guide-item span { color: #cbd5e1; line-height: 1.4; }
+    .guide-note { grid-column: 1 / -1; margin: .25rem 0 0; color: #94a3b8; font-size: .82rem; }
   </style>
 </head>
 <body>
@@ -25,6 +34,45 @@
     <button id="tab-nhl" type="button" class="active">Seuraavan yön NHL</button>
     <button id="tab-liiga" type="button">Seuraava Liiga-kierros</button>
   </div>
+    <details class="guide">
+    <summary>Tilastojen selitykset</summary>
+    <div class="guide-grid">
+      <div class="guide-item">
+        <strong>Viim. 3</strong>
+        <span>Pelaajan maalit, syötöt ja tehopisteet (M+S=P) joukkueen kolmesta edellisestä ottelusta. Listalle nousevat vähintään 3 pistettä tehneet pelaajat.</span>
+      </div>
+      <div class="guide-item">
+        <strong>Pelikoht.</strong>
+        <span>Ottelukohtaiset tehot (M+S) ja vastustaja jokaisesta pelatusta ottelusta kolmen edellisen pelin jaksolla.</span>
+      </div>
+      <div class="guide-item">
+        <strong>SOG</strong>
+        <span>Maalia kohti menneiden laukausten yhteismäärä samoilta kolmelta edelliseltä ottelulta.</span>
+      </div>
+      <div class="guide-item">
+        <strong>ixG</strong>
+        <span>Henkilökohtainen maaliodottama kolmelta edelliseltä peliltä. NHL:ssä lasketaan laukausten sijainnista, kulmasta, tyypistä ja 3 s paluukiekoista; Liigassa karkea arvio SOG × 0,10.</span>
+      </div>
+      <div class="guide-item">
+        <strong>TOI/o</strong>
+        <span>Keskimääräinen jääaika (min:sek) per pelattu ottelu kolmen edellisen pelin ajalta.</span>
+      </div>
+      <div class="guide-item">
+        <strong>H2H (viim. 3)</strong>
+        <span>Tehopisteet (M+S=P) joukkueiden kolmesta tuoreimmasta keskinäisestä runkosarjakohtaamisesta.</span>
+      </div>
+      <div class="guide-item">
+        <strong>Indeksi</strong>
+        <span>Oma vertailuluku: (ixG/o × 4,5) + (SOG/o × 0,8) + (jääaika min × 0,30) + (viim. 3 p × 0,9) + (H2H p × 1,1).</span>
+      </div>
+      <div class="guide-item">
+        <strong>AI-nosto</strong>
+        <span>Ottelun kärkiehdokkaan lyhyt tiivistelmä tilastojen pohjalta.</span>
+      </div>
+      <p class="guide-note">Yksittäisessä jääkiekko-ottelussa sattuman osuus on aina suuri, joten luvut kuvaavat vastuuta, maalipaikkoja ja keskinäistä historiaa eivätkä takaa pistettä.</p>
+    </div>
+  </details>
+
   <main id="content"></main>
   <script>
     let payload = null;
