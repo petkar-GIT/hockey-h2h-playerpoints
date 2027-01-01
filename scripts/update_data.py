@@ -310,9 +310,12 @@ def build_game_ai_pick(matchup: str, league: str, hot_players: list[dict[str, An
     )
     try:
         url = (
-            "https://" + "https://googleapis.com"
+            "https://"
+            + "generativelanguage."
+            + "googleapis.com"
             + f"/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
         )
+
         resp = SESSION.post(
             url,
             json={"contents": [{"parts": [{"text": prompt}]}]},
