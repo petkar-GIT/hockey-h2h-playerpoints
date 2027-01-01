@@ -62,14 +62,19 @@
         )).join("") || '<tr><td colspan="6" class="muted">Ei 3+ pisteen pelaajia viimeisessä 3 ottelussa.</td></tr>';
         const leaders = g.h2h_leaders || [];
         const h2h = leaders.map(x => x.name + " (" + x.team + ") " + x.h2h_str).join(" · ") || "Ei H2H-pisteitä välimuistissa";
+        const pickLine = g.top_pick
+          ? '<p><strong>Tilastonosto:</strong> ' + g.top_pick.name + " (" + g.top_pick.team + ") · indeksi " + g.top_pick.pick_score + " · arvio xG " + g.top_pick.est_xg + "</p>"
+          : "";
         const card = document.createElement("section");
         card.className = "card";
         card.innerHTML =
           "<h2>" + g.matchup + ' <span class="muted">(' + g.start_hel + ")</span></h2>" +
+          pickLine +
           "<table><thead><tr><th>Pelaaja</th><th>Viim. 3</th><th>Pelikoht.</th><th>SOG</th><th>TOI/o</th><th>H2H (viim. 3)</th></tr></thead>" +
           "<tbody>" + rows + "</tbody></table>" +
           '<p class="muted"><strong>H2H-kärki:</strong> ' + h2h + "</p>";
         root.appendChild(card);
+
       }
     }
 
