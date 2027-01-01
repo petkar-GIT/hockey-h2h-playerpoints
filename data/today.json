@@ -1,5 +1,5 @@
 {
-  "updated_at": "01.01.2027 klo 14:57 EET",
+  "updated_at": "01.01.2027 klo 15:15 EET",
   "nhl": [
     {
       "league": "NHL",
@@ -147,7 +147,8 @@
         "h2h_str": "1+3=4",
         "h2h_pts": 4,
         "pick_score": 20.3
-      }
+      },
+      "ai_pick": "Nosto: S. Reinhart (FLA) – viim. 3 ottelua 2+1=3, ixG 2.13, SOG 14, jääaika 20:55/o ja H2H 1+3=4 (indeksi 20.3)."
     },
     {
       "league": "NHL",
@@ -282,7 +283,8 @@
         "h2h_str": "1+3=4",
         "h2h_pts": 4,
         "pick_score": 16.7
-      }
+      },
+      "ai_pick": "Nosto: D. Pastrnak (BOS) – viim. 3 ottelua 1+2=3, ixG 0.63, SOG 10, jääaika 19:59/o ja H2H 1+3=4 (indeksi 16.7)."
     },
     {
       "league": "NHL",
@@ -391,7 +393,8 @@
         "h2h_str": "1+1=2",
         "h2h_pts": 2,
         "pick_score": 17.9
-      }
+      },
+      "ai_pick": "Nosto: C. Gauthier (ANA) – viim. 3 ottelua 3+2=5, ixG 0.93, SOG 14, jääaika 20:13/o ja H2H 1+1=2 (indeksi 17.9)."
     },
     {
       "league": "NHL",
@@ -500,7 +503,8 @@
         "h2h_str": "2+2=4",
         "h2h_pts": 4,
         "pick_score": 15.8
-      }
+      },
+      "ai_pick": "Nosto: C. Dvorak (PHI) – viim. 3 ottelua 2+1=3, ixG 1.18, SOG 6, jääaika 17:38/o ja H2H 2+2=4 (indeksi 15.8)."
     },
     {
       "league": "NHL",
@@ -635,7 +639,8 @@
         "h2h_str": "2+1=3",
         "h2h_pts": 3,
         "pick_score": 16.3
-      }
+      },
+      "ai_pick": "Nosto: M. Boldy (MIN) – viim. 3 ottelua 2+1=3, ixG 0.73, SOG 12, jääaika 20:11/o ja H2H 2+1=3 (indeksi 16.3)."
     }
   ],
   "liiga": [],
