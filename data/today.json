@@ -1,0 +1,568 @@
+{
+  "updated_at": "01.01.2027 klo 13:50 EET",
+  "nhl": [
+    {
+      "league": "NHL",
+      "matchup": "NSH vs FLA",
+      "start_hel": "01.01. klo 21:00",
+      "hot_players": [
+        {
+          "name": "C. Verhaeghe",
+          "team": "FLA",
+          "recent_str": "1+3=4",
+          "pts": 4,
+          "log": "0+1, 1+1, 0+1, 0+0",
+          "sog": 12,
+          "avg_toi": "17:47",
+          "h2h_str": "2+3=5",
+          "h2h_pts": 5
+        },
+        {
+          "name": "S. Reinhart",
+          "team": "FLA",
+          "recent_str": "2+2=4",
+          "pts": 4,
+          "log": "0+1, 1+0, 0+1, 1+0",
+          "sog": 17,
+          "avg_toi": "20:27",
+          "h2h_str": "1+3=4",
+          "h2h_pts": 4
+        },
+        {
+          "name": "A. Barkov",
+          "team": "FLA",
+          "recent_str": "2+2=4",
+          "pts": 4,
+          "log": "1+0, 0+1, 1+0, 0+1",
+          "sog": 17,
+          "avg_toi": "20:26",
+          "h2h_str": "1+0=1",
+          "h2h_pts": 1
+        },
+        {
+          "name": "B. Skjei",
+          "team": "NSH",
+          "recent_str": "0+4=4",
+          "pts": 4,
+          "log": "0+1, 0+1, 0+1, 0+1",
+          "sog": 5,
+          "avg_toi": "19:30",
+          "h2h_str": "0+1=1",
+          "h2h_pts": 1
+        },
+        {
+          "name": "A. Kerfoot",
+          "team": "NSH",
+          "recent_str": "1+3=4",
+          "pts": 4,
+          "log": "0+1, 0+1, 1+0, 0+1",
+          "sog": 1,
+          "avg_toi": "15:15",
+          "h2h_str": "0+1=1",
+          "h2h_pts": 1
+        },
+        {
+          "name": "M. Tkachuk",
+          "team": "FLA",
+          "recent_str": "1+3=4",
+          "pts": 4,
+          "log": "0+0, 0+3, 0+0, 1+0",
+          "sog": 12,
+          "avg_toi": "19:07",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0
+        },
+        {
+          "name": "S. Stamkos",
+          "team": "NSH",
+          "recent_str": "1+2=3",
+          "pts": 3,
+          "log": "0+0, 0+1, 1+0, 0+1",
+          "sog": 15,
+          "avg_toi": "19:36",
+          "h2h_str": "1+1=2",
+          "h2h_pts": 2
+        },
+        {
+          "name": "B. Marchand",
+          "team": "FLA",
+          "recent_str": "1+2=3",
+          "pts": 3,
+          "log": "0+1, 1+0, 0+1, 0+0",
+          "sog": 12,
+          "avg_toi": "15:04",
+          "h2h_str": "0+2=2",
+          "h2h_pts": 2
+        },
+        {
+          "name": "S. Jones",
+          "team": "FLA",
+          "recent_str": "0+3=3",
+          "pts": 3,
+          "log": "0+1, 0+1, 0+1, 0+0",
+          "sog": 9,
+          "avg_toi": "23:02",
+          "h2h_str": "0+2=2",
+          "h2h_pts": 2
+        },
+        {
+          "name": "F. Forsberg",
+          "team": "NSH",
+          "recent_str": "2+1=3",
+          "pts": 3,
+          "log": "1+0, 0+0, 1+1, 0+0",
+          "sog": 14,
+          "avg_toi": "23:41",
+          "h2h_str": "1+0=1",
+          "h2h_pts": 1
+        },
+        {
+          "name": "J. Drury",
+          "team": "NSH",
+          "recent_str": "2+1=3",
+          "pts": 3,
+          "log": "0+1, 1+0, 0+0, 1+0",
+          "sog": 6,
+          "avg_toi": "13:58",
+          "h2h_str": "1+0=1",
+          "h2h_pts": 1
+        }
+      ],
+      "h2h_leaders": [
+        {
+          "name": "C. Verhaeghe",
+          "team": "FLA",
+          "h2h_str": "2+3=5",
+          "pts": 5,
+          "gp": 3
+        },
+        {
+          "name": "S. Reinhart",
+          "team": "FLA",
+          "h2h_str": "1+3=4",
+          "pts": 4,
+          "gp": 3
+        },
+        {
+          "name": "A. Greer",
+          "team": "FLA",
+          "h2h_str": "2+2=4",
+          "pts": 4,
+          "gp": 2
+        },
+        {
+          "name": "R. Josi",
+          "team": "NSH",
+          "h2h_str": "1+2=3",
+          "pts": 3,
+          "gp": 3
+        },
+        {
+          "name": "S. Bennett",
+          "team": "FLA",
+          "h2h_str": "1+2=3",
+          "pts": 3,
+          "gp": 3
+        }
+      ]
+    },
+    {
+      "league": "NHL",
+      "matchup": "CHI vs BOS",
+      "start_hel": "01.01. klo 22:00",
+      "hot_players": [
+        {
+          "name": "F. Nazar",
+          "team": "CHI",
+          "recent_str": "2+2=4",
+          "pts": 4,
+          "log": "0+0, 2+0, 0+2",
+          "sog": 7,
+          "avg_toi": "20:31",
+          "h2h_str": "0+1=1",
+          "h2h_pts": 1
+        },
+        {
+          "name": "D. Pastrnak",
+          "team": "BOS",
+          "recent_str": "1+2=3",
+          "pts": 3,
+          "log": "0+2, 1+0, 0+0",
+          "sog": 10,
+          "avg_toi": "19:59",
+          "h2h_str": "1+3=4",
+          "h2h_pts": 4
+        },
+        {
+          "name": "P. Zacha",
+          "team": "BOS",
+          "recent_str": "2+1=3",
+          "pts": 3,
+          "log": "2+0, 0+1, 0+0",
+          "sog": 4,
+          "avg_toi": "19:31",
+          "h2h_str": "0+4=4",
+          "h2h_pts": 4
+        },
+        {
+          "name": "R. Donato",
+          "team": "CHI",
+          "recent_str": "2+1=3",
+          "pts": 3,
+          "log": "0+1, 0+0, 2+0",
+          "sog": 8,
+          "avg_toi": "14:15",
+          "h2h_str": "0+1=1",
+          "h2h_pts": 1
+        },
+        {
+          "name": "O. Moore",
+          "team": "CHI",
+          "recent_str": "1+2=3",
+          "pts": 3,
+          "log": "1+0, 0+1, 0+1",
+          "sog": 5,
+          "avg_toi": "14:36",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0
+        },
+        {
+          "name": "M. Poitras",
+          "team": "BOS",
+          "recent_str": "1+2=3",
+          "pts": 3,
+          "log": "0+1, 1+1, 0+0",
+          "sog": 3,
+          "avg_toi": "12:34",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0
+        }
+      ],
+      "h2h_leaders": [
+        {
+          "name": "C. Bedard",
+          "team": "CHI",
+          "h2h_str": "2+3=5",
+          "pts": 5,
+          "gp": 3
+        },
+        {
+          "name": "C. Mittelstadt",
+          "team": "BOS",
+          "h2h_str": "2+2=4",
+          "pts": 4,
+          "gp": 3
+        },
+        {
+          "name": "P. Zacha",
+          "team": "BOS",
+          "h2h_str": "0+4=4",
+          "pts": 4,
+          "gp": 3
+        },
+        {
+          "name": "E. Lindholm",
+          "team": "BOS",
+          "h2h_str": "2+2=4",
+          "pts": 4,
+          "gp": 3
+        },
+        {
+          "name": "D. Pastrnak",
+          "team": "BOS",
+          "h2h_str": "1+3=4",
+          "pts": 4,
+          "gp": 3
+        }
+      ]
+    },
+    {
+      "league": "NHL",
+      "matchup": "ANA vs NJD",
+      "start_hel": "01.01. klo 23:00",
+      "hot_players": [
+        {
+          "name": "C. Gauthier",
+          "team": "ANA",
+          "recent_str": "3+2=5",
+          "pts": 5,
+          "log": "2+1, 1+1, 0+0",
+          "sog": 14,
+          "avg_toi": "20:13",
+          "h2h_str": "1+1=2",
+          "h2h_pts": 2
+        },
+        {
+          "name": "L. Carlsson",
+          "team": "ANA",
+          "recent_str": "2+2=4",
+          "pts": 4,
+          "log": "1+0, 1+2, 0+0",
+          "sog": 6,
+          "avg_toi": "19:22",
+          "h2h_str": "0+2=2",
+          "h2h_pts": 2
+        },
+        {
+          "name": "A. Gritsyuk",
+          "team": "NJD",
+          "recent_str": "1+2=3",
+          "pts": 3,
+          "log": "1+0, 0+1, 0+1",
+          "sog": 8,
+          "avg_toi": "17:47",
+          "h2h_str": "1+0=1",
+          "h2h_pts": 1
+        },
+        {
+          "name": "L. Evangelista",
+          "team": "NJD",
+          "recent_str": "1+2=3",
+          "pts": 3,
+          "log": "0+0, 0+1, 1+1",
+          "sog": 6,
+          "avg_toi": "17:07",
+          "h2h_str": "0+1=1",
+          "h2h_pts": 1
+        }
+      ],
+      "h2h_leaders": [
+        {
+          "name": "J. Bratt",
+          "team": "NJD",
+          "h2h_str": "0+3=3",
+          "pts": 3,
+          "gp": 3
+        },
+        {
+          "name": "J. Hughes",
+          "team": "NJD",
+          "h2h_str": "2+1=3",
+          "pts": 3,
+          "gp": 2
+        },
+        {
+          "name": "B. Sennecke",
+          "team": "ANA",
+          "h2h_str": "1+1=2",
+          "pts": 2,
+          "gp": 3
+        },
+        {
+          "name": "C. Gauthier",
+          "team": "ANA",
+          "h2h_str": "1+1=2",
+          "pts": 2,
+          "gp": 3
+        },
+        {
+          "name": "L. Carlsson",
+          "team": "ANA",
+          "h2h_str": "0+2=2",
+          "pts": 2,
+          "gp": 3
+        }
+      ]
+    },
+    {
+      "league": "NHL",
+      "matchup": "SJS vs PHI",
+      "start_hel": "01.01. klo 23:00",
+      "hot_players": [
+        {
+          "name": "A. Wennberg",
+          "team": "SJS",
+          "recent_str": "0+5=5",
+          "pts": 5,
+          "log": "0+2, 0+3, 0+0",
+          "sog": 2,
+          "avg_toi": "19:30",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0
+        },
+        {
+          "name": "M. Celebrini",
+          "team": "SJS",
+          "recent_str": "1+3=4",
+          "pts": 4,
+          "log": "0+1, 1+1, 0+1",
+          "sog": 11,
+          "avg_toi": "20:14",
+          "h2h_str": "0+1=1",
+          "h2h_pts": 1
+        },
+        {
+          "name": "C. Dvorak",
+          "team": "PHI",
+          "recent_str": "2+1=3",
+          "pts": 3,
+          "log": "1+1, 0+0, 1+0",
+          "sog": 6,
+          "avg_toi": "17:38",
+          "h2h_str": "2+2=4",
+          "h2h_pts": 4
+        },
+        {
+          "name": "W. Smith",
+          "team": "SJS",
+          "recent_str": "3+0=3",
+          "pts": 3,
+          "log": "1+0, 1+0, 1+0",
+          "sog": 5,
+          "avg_toi": "17:41",
+          "h2h_str": "0+1=1",
+          "h2h_pts": 1
+        }
+      ],
+      "h2h_leaders": [
+        {
+          "name": "C. Dvorak",
+          "team": "PHI",
+          "h2h_str": "2+2=4",
+          "pts": 4,
+          "gp": 2
+        },
+        {
+          "name": "T. Konecny",
+          "team": "PHI",
+          "h2h_str": "1+2=3",
+          "pts": 3,
+          "gp": 2
+        },
+        {
+          "name": "N. Cates",
+          "team": "PHI",
+          "h2h_str": "2+0=2",
+          "pts": 2,
+          "gp": 2
+        },
+        {
+          "name": "T. Zegras",
+          "team": "PHI",
+          "h2h_str": "0+2=2",
+          "pts": 2,
+          "gp": 2
+        },
+        {
+          "name": "T. Sanheim",
+          "team": "PHI",
+          "h2h_str": "1+1=2",
+          "pts": 2,
+          "gp": 2
+        }
+      ]
+    },
+    {
+      "league": "NHL",
+      "matchup": "PIT vs MIN",
+      "start_hel": "02.01. klo 01:00",
+      "hot_players": [
+        {
+          "name": "K. Kaprizov",
+          "team": "MIN",
+          "recent_str": "0+4=4",
+          "pts": 4,
+          "log": "0+1, 0+1, 0+2",
+          "sog": 4,
+          "avg_toi": "20:30",
+          "h2h_str": "2+1=3",
+          "h2h_pts": 3
+        },
+        {
+          "name": "V. Koivunen",
+          "team": "PIT",
+          "recent_str": "1+3=4",
+          "pts": 4,
+          "log": "0+1, 1+1, 0+1",
+          "sog": 3,
+          "avg_toi": "15:05",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0
+        },
+        {
+          "name": "M. Boldy",
+          "team": "MIN",
+          "recent_str": "2+1=3",
+          "pts": 3,
+          "log": "0+0, 1+0, 1+1",
+          "sog": 12,
+          "avg_toi": "20:11",
+          "h2h_str": "2+1=3",
+          "h2h_pts": 3
+        },
+        {
+          "name": "Q. Hughes",
+          "team": "MIN",
+          "recent_str": "2+1=3",
+          "pts": 3,
+          "log": "1+0, 1+0, 0+1",
+          "sog": 12,
+          "avg_toi": "27:27",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0
+        },
+        {
+          "name": "S. Crosby",
+          "team": "PIT",
+          "recent_str": "3+0=3",
+          "pts": 3,
+          "log": "0+0, 2+0, 1+0",
+          "sog": 5,
+          "avg_toi": "18:46",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0
+        },
+        {
+          "name": "R. McGroarty",
+          "team": "PIT",
+          "recent_str": "1+2=3",
+          "pts": 3,
+          "log": "1+0, 0+1, 0+1",
+          "sog": 4,
+          "avg_toi": "15:28",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0
+        }
+      ],
+      "h2h_leaders": [
+        {
+          "name": "M. Boldy",
+          "team": "MIN",
+          "h2h_str": "2+1=3",
+          "pts": 3,
+          "gp": 2
+        },
+        {
+          "name": "K. Kaprizov",
+          "team": "MIN",
+          "h2h_str": "2+1=3",
+          "pts": 3,
+          "gp": 2
+        },
+        {
+          "name": "J. Eriksson Ek",
+          "team": "MIN",
+          "h2h_str": "1+1=2",
+          "pts": 2,
+          "gp": 2
+        },
+        {
+          "name": "M. Johansson",
+          "team": "MIN",
+          "h2h_str": "1+1=2",
+          "pts": 2,
+          "gp": 2
+        },
+        {
+          "name": "B. Faber",
+          "team": "MIN",
+          "h2h_str": "0+2=2",
+          "pts": 2,
+          "gp": 2
+        }
+      ]
+    }
+  ],
+  "liiga": [],
+  "liiga_note": "Ei tulevia Liiga-otteluita haetussa erässä."
+}
