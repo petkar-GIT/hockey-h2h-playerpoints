@@ -167,7 +167,14 @@ def summarize_matchup(
     for pid, row in recent.items():
         if row["pts"] >= 3:
             h2h = h2h_totals.get(pid, {"g": 0, "a": 0, "pts": 0, "gp": 0})
-            avg_toi = row["toi_sec"] / row["gp"] if row["gp"] else 0
+            gp = row["gp"] or 1
+            avg_toi = row["toi_sec"] / gp
+            sog_pg = row["sog"] / gp
+            est_xg = round(row["sog"] * 0.10, 2)
+            pick_score = round(
+                sog_pg * 1.5 + (avg_toi / 60.0) * 0.35 + row["pts"] * 1.0 + h2h["pts"] * 0.8,
+                1,
+            )
             hot_players.append(
                 {
                     "name": row["name"],
@@ -176,13 +183,16 @@ def summarize_matchup(
                     "pts": row["pts"],
                     "log": ", ".join(row["log"]),
                     "sog": row["sog"],
+                    "est_xg": est_xg,
                     "avg_toi": format_toi(avg_toi),
                     "h2h_str": f"{h2h['g']}+{h2h['a']}={h2h['pts']}",
                     "h2h_pts": h2h["pts"],
+                    "pick_score": pick_score,
                 }
             )
 
-    hot_players.sort(key=lambda x: (x["pts"], x["h2h_pts"], x["sog"]), reverse=True)
+    hot_players.sort(key=lambda x: (x["pick_score"], x["pts"], x["sog"]), reverse=True)
+    top_pick = hot_players[0] if hot_players else None
     h2h_leaders = sorted(
         [
             {
@@ -199,7 +209,12 @@ def summarize_matchup(
         reverse=True,
     )[:5]
 
-    return {"hot_players": hot_players, "h2h_leaders": h2h_leaders}
+    return {
+        "hot_players": hot_players,
+        "h2h_leaders": h2h_leaders,
+        "top_pick": top_pick,
+    }
+
 def fetch_nhl_slate(now_hel: datetime, cache: dict[str, Any]) -> list[dict[str, Any]]:
     window_start = now_hel.replace(hour=16, minute=0, second=0, microsecond=0)
     window_end = window_start + timedelta(hours=20)
