@@ -459,15 +459,49 @@ def fetch_liiga_slate(now_hel: datetime, history: list[dict[str, Any]]) -> dict[
 
             try:
                 st = get_json(f"{LIIGA_GAMES_URL}/stats/{season_start}/{gid}")
-                for side_key in ("homeTeam", "awayTeam"):
-                    for period_row in st.get(side_key) or list():
-                        for ps in period_row.get("playerStats") or period_row.get("players") or list():
-                            pid = str(ps.get("playerId", ps.get("id", "")))
-                            if pid in players:
-                                players[pid]["sog"] += int(ps.get("shots", ps.get("shotsOnGoal", 0)) or 0)
-                                players[pid]["toi_sec"] += int(ps.get("timeOnIce", ps.get("toi", 0)) or 0)
-            except Exception:
-                pass
+                shot_keys = ("shots", "shotsOnGoal", "sog", "shotCount")
+                toi_keys = (
+                    "timeOnIce",
+                    "toi",
+                    "timeOnIceSeconds",
+                    "iceTime",
+                    "totalTimeOnIce",
+                )
+
+                def to_seconds(val: Any) -> int:
+                    if isinstance(val, str) and ":" in val:
+                        return parse_toi_seconds(val)
+                    try:
+                        return int(round(float(val)))
+                    except (TypeError, ValueError):
+                        return 0
+
+                def walk_stats(node: Any) -> None:
+                    if isinstance(node, list):
+                        for item in node:
+                            walk_stats(item)
+                        return
+                    if not isinstance(node, dict):
+                        return
+                    pid = str(node.get("playerId") or node.get("id") or "")
+                    if pid in players:
+                        for sk in shot_keys:
+                            if node.get(sk) is not None:
+                                players[pid]["sog"] += int(node[sk])
+                                break
+                        for tk in toi_keys:
+                            if node.get(tk) is not None:
+                                players[pid]["toi_sec"] += to_seconds(node[tk])
+                                break
+                    for v in node.values():
+                        if isinstance(v, (dict, list)):
+                            walk_stats(v)
+
+                walk_stats(st)
+                walk_stats(detail)
+            except Exception as exc:
+                print(f"Liiga stats-virhe ({gid}): {exc}", flush=True)
+
 
             for row_p in players.values():
                 row_p["points"] = row_p["goals"] + row_p["assists"]
