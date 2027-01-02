@@ -564,12 +564,13 @@ def main() -> None:
     save_json(
         OUTPUT_PATH,
         {
-            "updated_at": now_hel.strftime("%d.%m.%Y klo %H:%M EET"),
+            "updated_at": datetime.now(HELSINKI).strftime("%d.%m.%Y klo %H:%M EET"),
             "nhl": nhl_games,
             "liiga": liiga_payload["games"],
             "liiga_note": liiga_payload["note"],
         },
     )
+
 
 
 if __name__ == "__main__":
