@@ -263,6 +263,7 @@
     <div class="tabs">
       <button id="tab-nhl" type="button" class="tab active">Seuraavan yön NHL</button>
       <button id="tab-liiga" type="button" class="tab">Seuraava Liiga-kierros</button>
+      <button id="tab-picks" type="button" class="tab">AI-seuranta</button>
     </div>
 
     <details class="guide">
@@ -314,6 +315,34 @@
       const root = document.getElementById("content");
       root.innerHTML = "";
       if (!payload) return;
+            if (mode === "picks") {
+        const list = payload.picks || new Array();
+        const hits = list.filter(x => x.status === "hit").length;
+        const misses = list.filter(x => x.status === "miss").length;
+        const settled = hits + misses;
+        const pct = settled ? Math.round((hits / settled) * 100) : 0;
+        const summary = document.createElement("section");
+        summary.className = "card";
+        summary.innerHTML =
+          '<div class="card-head"><h2>Seuranta (1+ pistettä)</h2>' +
+          '<span class="score-pill">' + hits + " / " + settled + " (" + pct + " %)</span></div>" +
+          '<p class="muted">Avoimia pelejä: ' + list.filter(x => x.status === "pending").length + "</p>";
+        root.appendChild(summary);
+        for (const r of list) {
+          const label = r.status === "hit" ? "Osuma (" + r.result_str + ")"
+            : (r.status === "miss" ? "Ei pistettä (" + r.result_str + ")"
+            : (r.status === "dnp" ? "Ei kokoonpanossa" : "Odottaa tulosta"));
+          const c = document.createElement("section");
+          c.className = "card";
+          c.innerHTML =
+            '<div class="card-head"><h2>' + r.player_name + ' <span class="team-tag">' + r.team + "</span></h2>" +
+            '<span class="time-badge">' + r.league + " · " + r.matchup + "</span></div>" +
+            '<p class="pick-box"><strong>' + label + ":</strong> " + (r.ai_pick || "") + "</p>";
+          root.appendChild(c);
+        }
+        return;
+      }
+
       const games = payload[mode] || new Array();
       if (mode === "liiga" && payload.liiga_note) {
         const p = document.createElement("p");
@@ -367,14 +396,24 @@
       mode = "nhl";
       this.classList.add("active");
       document.getElementById("tab-liiga").classList.remove("active");
+      document.getElementById("tab-picks").classList.remove("active");
       render();
     };
     document.getElementById("tab-liiga").onclick = function () {
       mode = "liiga";
       this.classList.add("active");
       document.getElementById("tab-nhl").classList.remove("active");
+      document.getElementById("tab-picks").classList.remove("active");
       render();
     };
+    document.getElementById("tab-picks").onclick = function () {
+      mode = "picks";
+      this.classList.add("active");
+      document.getElementById("tab-nhl").classList.remove("active");
+      document.getElementById("tab-liiga").classList.remove("active");
+      render();
+    };
+
 
     fetch("./data/today.json?t=" + Date.now())
       .then(r => {
