@@ -1,5 +1,5 @@
 {
-  "updated_at": "02.01.2027 klo 10:46 EET",
+  "updated_at": "02.01.2027 klo 11:02 EET",
   "nhl": [
     {
       "league": "NHL",
@@ -1872,73 +1872,1128 @@
       "league": "Liiga",
       "matchup": "HIFK vs Tappara",
       "start_hel": "02.01. klo 16:00",
-      "hot_players": [],
-      "h2h_leaders": [],
-      "top_pick": null,
-      "ai_pick": "Ei 3+ pisteen ehdokkaita viimeisessä 3 ottelussa."
+      "hot_players": [
+        {
+          "name": "Iiro Pakarinen",
+          "team": "HIFK",
+          "recent_str": "2+2=4",
+          "pts": 4,
+          "log": "HPK 0+1, KalPa 2+0, JYP 0+1",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+1=1",
+          "h2h_pts": 1,
+          "pick_score": 4.7
+        },
+        {
+          "name": "Sampo Ranta",
+          "team": "HIFK",
+          "recent_str": "2+2=4",
+          "pts": 4,
+          "log": "HPK 1+0, KalPa 1+1, JYP 0+1",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+1=1",
+          "h2h_pts": 1,
+          "pick_score": 4.7
+        },
+        {
+          "name": "Kasper Simontaival",
+          "team": "Tappara",
+          "recent_str": "1+4=5",
+          "pts": 5,
+          "log": "KooKoo 0+1, K-Espoo 1+2, Kärpät 0+1",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0,
+          "pick_score": 4.5
+        },
+        {
+          "name": "Benjamin Rautiainen",
+          "team": "Tappara",
+          "recent_str": "1+2=3",
+          "pts": 3,
+          "log": "KooKoo 0+1, K-Espoo 0+0, Kärpät 1+1",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+1=1",
+          "h2h_pts": 1,
+          "pick_score": 3.8
+        },
+        {
+          "name": "Joachim Blichfeld",
+          "team": "Tappara",
+          "recent_str": "1+2=3",
+          "pts": 3,
+          "log": "KooKoo 0+0, K-Espoo 0+1, Kärpät 1+1",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+1=1",
+          "h2h_pts": 1,
+          "pick_score": 3.8
+        },
+        {
+          "name": "Niko Huuhtanen",
+          "team": "HIFK",
+          "recent_str": "1+3=4",
+          "pts": 4,
+          "log": "HPK 1+1, KalPa 0+2, JYP 0+0",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0,
+          "pick_score": 3.6
+        },
+        {
+          "name": "Lauri Sinivuori",
+          "team": "HIFK",
+          "recent_str": "1+3=4",
+          "pts": 4,
+          "log": "HPK 1+1, KalPa 0+1, JYP 0+1",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0,
+          "pick_score": 3.6
+        },
+        {
+          "name": "Henrik Haapala",
+          "team": "Tappara",
+          "recent_str": "1+3=4",
+          "pts": 4,
+          "log": "KooKoo 0+1, K-Espoo 1+1, Kärpät 0+1",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0,
+          "pick_score": 3.6
+        },
+        {
+          "name": "Linus Nässen",
+          "team": "HIFK",
+          "recent_str": "1+2=3",
+          "pts": 3,
+          "log": "HPK 0+1, KalPa 0+1, JYP 1+0",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0,
+          "pick_score": 2.7
+        },
+        {
+          "name": "Otto Rauhala",
+          "team": "Tappara",
+          "recent_str": "2+1=3",
+          "pts": 3,
+          "log": "KooKoo 0+0, K-Espoo 2+1, Kärpät 0+0",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0,
+          "pick_score": 2.7
+        },
+        {
+          "name": "Jesse Pulkkinen",
+          "team": "Tappara",
+          "recent_str": "0+3=3",
+          "pts": 3,
+          "log": "KooKoo 0+0, K-Espoo 0+1, Kärpät 0+2",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0,
+          "pick_score": 2.7
+        },
+        {
+          "name": "Nestor Noiva",
+          "team": "Tappara",
+          "recent_str": "1+2=3",
+          "pts": 3,
+          "log": "KooKoo 1+0, K-Espoo 0+2, Kärpät 0+0",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0,
+          "pick_score": 2.7
+        },
+        {
+          "name": "Michael Lindqvist",
+          "team": "Tappara",
+          "recent_str": "0+3=3",
+          "pts": 3,
+          "log": "KooKoo 0+1, K-Espoo 0+0, Kärpät 0+2",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0,
+          "pick_score": 2.7
+        }
+      ],
+      "h2h_leaders": [
+        {
+          "name": "Tomi Sallinen",
+          "team": "Tappara",
+          "h2h_str": "1+0=1",
+          "pts": 1,
+          "gp": 1
+        },
+        {
+          "name": "Benjamin Rautiainen",
+          "team": "Tappara",
+          "h2h_str": "0+1=1",
+          "pts": 1,
+          "gp": 1
+        },
+        {
+          "name": "Joachim Blichfeld",
+          "team": "Tappara",
+          "h2h_str": "0+1=1",
+          "pts": 1,
+          "gp": 1
+        },
+        {
+          "name": "Iiro Pakarinen",
+          "team": "HIFK",
+          "h2h_str": "0+1=1",
+          "pts": 1,
+          "gp": 1
+        },
+        {
+          "name": "Saku Salmela",
+          "team": "HIFK",
+          "h2h_str": "0+1=1",
+          "pts": 1,
+          "gp": 1
+        }
+      ],
+      "top_pick": {
+        "name": "Iiro Pakarinen",
+        "team": "HIFK",
+        "recent_str": "2+2=4",
+        "pts": 4,
+        "log": "HPK 0+1, KalPa 2+0, JYP 0+1",
+        "sog": 0,
+        "est_xg": 0.0,
+        "avg_toi": "0:00",
+        "h2h_str": "0+1=1",
+        "h2h_pts": 1,
+        "pick_score": 4.7
+      },
+      "ai_pick": "Nosto: Iiro Pakarinen (HIFK) – viim. 3 ottelua 2+2=4, ixG 0.0, SOG 0, jääaika 0:00/o ja H2H 0+1=1 (indeksi 4.7)."
     },
     {
       "league": "Liiga",
       "matchup": "Ilves vs TPS",
       "start_hel": "02.01. klo 17:00",
-      "hot_players": [],
-      "h2h_leaders": [],
-      "top_pick": null,
-      "ai_pick": "Ei 3+ pisteen ehdokkaita viimeisessä 3 ottelussa."
+      "hot_players": [
+        {
+          "name": "Lukas Wernblom",
+          "team": "TPS",
+          "recent_str": "1+7=8",
+          "pts": 8,
+          "log": "Ässät 0+4, HPK 1+2, HPK 0+1",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "1+1=2",
+          "h2h_pts": 2,
+          "pick_score": 9.4
+        },
+        {
+          "name": "Lukas Haudum",
+          "team": "TPS",
+          "recent_str": "3+2=5",
+          "pts": 5,
+          "log": "Ässät 2+0, HPK 1+2, HPK 0+0",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+2=2",
+          "h2h_pts": 2,
+          "pick_score": 6.7
+        },
+        {
+          "name": "Lars Bryggman",
+          "team": "TPS",
+          "recent_str": "2+2=4",
+          "pts": 4,
+          "log": "Ässät 1+1, HPK 0+1, HPK 1+0",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+1=1",
+          "h2h_pts": 1,
+          "pick_score": 4.7
+        },
+        {
+          "name": "Alexis Binner",
+          "team": "TPS",
+          "recent_str": "0+3=3",
+          "pts": 3,
+          "log": "Ässät 0+1, HPK 0+1, HPK 0+1",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+1=1",
+          "h2h_pts": 1,
+          "pick_score": 3.8
+        }
+      ],
+      "h2h_leaders": [
+        {
+          "name": "Austin Strand",
+          "team": "Ilves",
+          "h2h_str": "2+2=4",
+          "pts": 4,
+          "gp": 2
+        },
+        {
+          "name": "Luke Henman",
+          "team": "Ilves",
+          "h2h_str": "2+1=3",
+          "pts": 3,
+          "gp": 2
+        },
+        {
+          "name": "Jan-Mikael Järvinen",
+          "team": "Ilves",
+          "h2h_str": "0+2=2",
+          "pts": 2,
+          "gp": 2
+        },
+        {
+          "name": "Aleks Haatanen",
+          "team": "Ilves",
+          "h2h_str": "0+2=2",
+          "pts": 2,
+          "gp": 2
+        },
+        {
+          "name": "Petteri Lindbohm",
+          "team": "TPS",
+          "h2h_str": "0+2=2",
+          "pts": 2,
+          "gp": 2
+        }
+      ],
+      "top_pick": {
+        "name": "Lukas Wernblom",
+        "team": "TPS",
+        "recent_str": "1+7=8",
+        "pts": 8,
+        "log": "Ässät 0+4, HPK 1+2, HPK 0+1",
+        "sog": 0,
+        "est_xg": 0.0,
+        "avg_toi": "0:00",
+        "h2h_str": "1+1=2",
+        "h2h_pts": 2,
+        "pick_score": 9.4
+      },
+      "ai_pick": "Nosto: Lukas Wernblom (TPS) – viim. 3 ottelua 1+7=8, ixG 0.0, SOG 0, jääaika 0:00/o ja H2H 1+1=2 (indeksi 9.4)."
     },
     {
       "league": "Liiga",
       "matchup": "K-Espoo vs JYP",
       "start_hel": "02.01. klo 17:00",
-      "hot_players": [],
-      "h2h_leaders": [],
-      "top_pick": null,
-      "ai_pick": "Ei 3+ pisteen ehdokkaita viimeisessä 3 ottelussa."
+      "hot_players": [
+        {
+          "name": "Topias Liljamo",
+          "team": "JYP",
+          "recent_str": "5+2=7",
+          "pts": 7,
+          "log": "Kärpät 1+1, HIFK 1+1, Sport 3+0",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0,
+          "pick_score": 6.3
+        },
+        {
+          "name": "Jere Väisänen",
+          "team": "K-Espoo",
+          "recent_str": "3+0=3",
+          "pts": 3,
+          "log": "Pelicans 1+0, Tappara 1+0, Jokerit 1+0",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "1+2=3",
+          "h2h_pts": 3,
+          "pick_score": 6.0
+        },
+        {
+          "name": "Leevi Tukiainen",
+          "team": "JYP",
+          "recent_str": "3+3=6",
+          "pts": 6,
+          "log": "Kärpät 1+1, HIFK 1+1, Sport 1+1",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0,
+          "pick_score": 5.4
+        },
+        {
+          "name": "Iikka Kangasniemi",
+          "team": "K-Espoo",
+          "recent_str": "2+1=3",
+          "pts": 3,
+          "log": "Pelicans 0+1, Tappara 2+0, Jokerit 0+0",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+2=2",
+          "h2h_pts": 2,
+          "pick_score": 4.9
+        },
+        {
+          "name": "Carter King",
+          "team": "K-Espoo",
+          "recent_str": "0+3=3",
+          "pts": 3,
+          "log": "Pelicans 0+1, Tappara 0+1, Jokerit 0+1",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+2=2",
+          "h2h_pts": 2,
+          "pick_score": 4.9
+        },
+        {
+          "name": "Jere Lassila",
+          "team": "JYP",
+          "recent_str": "1+3=4",
+          "pts": 4,
+          "log": "Kärpät 0+1, HIFK 1+0, Sport 0+2",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0,
+          "pick_score": 3.6
+        },
+        {
+          "name": "Eetu Peltola",
+          "team": "JYP",
+          "recent_str": "1+2=3",
+          "pts": 3,
+          "log": "Kärpät 0+1, HIFK 0+1, Sport 1+0",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0,
+          "pick_score": 2.7
+        }
+      ],
+      "h2h_leaders": [
+        {
+          "name": "Jere Väisänen",
+          "team": "K-Espoo",
+          "h2h_str": "1+2=3",
+          "pts": 3,
+          "gp": 1
+        },
+        {
+          "name": "Mathias From",
+          "team": "K-Espoo",
+          "h2h_str": "1+2=3",
+          "pts": 3,
+          "gp": 1
+        },
+        {
+          "name": "Iikka Kangasniemi",
+          "team": "K-Espoo",
+          "h2h_str": "0+2=2",
+          "pts": 2,
+          "gp": 1
+        },
+        {
+          "name": "Arttu Tuomaala",
+          "team": "K-Espoo",
+          "h2h_str": "2+0=2",
+          "pts": 2,
+          "gp": 1
+        },
+        {
+          "name": "Arvid Aronsson",
+          "team": "K-Espoo",
+          "h2h_str": "0+2=2",
+          "pts": 2,
+          "gp": 1
+        }
+      ],
+      "top_pick": {
+        "name": "Topias Liljamo",
+        "team": "JYP",
+        "recent_str": "5+2=7",
+        "pts": 7,
+        "log": "Kärpät 1+1, HIFK 1+1, Sport 3+0",
+        "sog": 0,
+        "est_xg": 0.0,
+        "avg_toi": "0:00",
+        "h2h_str": "0+0=0",
+        "h2h_pts": 0,
+        "pick_score": 6.3
+      },
+      "ai_pick": "Nosto: Topias Liljamo (JYP) – viim. 3 ottelua 5+2=7, ixG 0.0, SOG 0, jääaika 0:00/o ja H2H 0+0=0 (indeksi 6.3)."
     },
     {
       "league": "Liiga",
       "matchup": "Kärpät vs HPK",
       "start_hel": "02.01. klo 17:00",
-      "hot_players": [],
-      "h2h_leaders": [],
-      "top_pick": null,
-      "ai_pick": "Ei 3+ pisteen ehdokkaita viimeisessä 3 ottelussa."
+      "hot_players": [
+        {
+          "name": "Mattias Tedenby",
+          "team": "HPK",
+          "recent_str": "0+3=3",
+          "pts": 3,
+          "log": "Jokerit 0+0, TPS 0+2, TPS 0+1",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0,
+          "pick_score": 2.7
+        },
+        {
+          "name": "Renars Krastenbergs",
+          "team": "HPK",
+          "recent_str": "2+1=3",
+          "pts": 3,
+          "log": "Jokerit 0+0, TPS 1+1, TPS 1+0",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0,
+          "pick_score": 2.7
+        }
+      ],
+      "h2h_leaders": [
+        {
+          "name": "Harri Kainulainen",
+          "team": "HPK",
+          "h2h_str": "0+1=1",
+          "pts": 1,
+          "gp": 2
+        },
+        {
+          "name": "Sami Päivärinta",
+          "team": "HPK",
+          "h2h_str": "1+0=1",
+          "pts": 1,
+          "gp": 2
+        },
+        {
+          "name": "Viljami Jokirinne",
+          "team": "HPK",
+          "h2h_str": "0+1=1",
+          "pts": 1,
+          "gp": 2
+        },
+        {
+          "name": "Oliver Kopiloff",
+          "team": "HPK",
+          "h2h_str": "0+1=1",
+          "pts": 1,
+          "gp": 2
+        },
+        {
+          "name": "Joonas Oden",
+          "team": "HPK",
+          "h2h_str": "1+0=1",
+          "pts": 1,
+          "gp": 2
+        }
+      ],
+      "top_pick": {
+        "name": "Mattias Tedenby",
+        "team": "HPK",
+        "recent_str": "0+3=3",
+        "pts": 3,
+        "log": "Jokerit 0+0, TPS 0+2, TPS 0+1",
+        "sog": 0,
+        "est_xg": 0.0,
+        "avg_toi": "0:00",
+        "h2h_str": "0+0=0",
+        "h2h_pts": 0,
+        "pick_score": 2.7
+      },
+      "ai_pick": "Nosto: Mattias Tedenby (HPK) – viim. 3 ottelua 0+3=3, ixG 0.0, SOG 0, jääaika 0:00/o ja H2H 0+0=0 (indeksi 2.7)."
     },
     {
       "league": "Liiga",
       "matchup": "Lukko vs KooKoo",
       "start_hel": "02.01. klo 17:00",
-      "hot_players": [],
-      "h2h_leaders": [],
-      "top_pick": null,
-      "ai_pick": "Ei 3+ pisteen ehdokkaita viimeisessä 3 ottelussa."
+      "hot_players": [
+        {
+          "name": "Aleksi Saarela",
+          "team": "Lukko",
+          "recent_str": "0+3=3",
+          "pts": 3,
+          "log": "Sport 0+1, KalPa 0+1, SaiPa 0+1",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+1=1",
+          "h2h_pts": 1,
+          "pick_score": 3.8
+        }
+      ],
+      "h2h_leaders": [
+        {
+          "name": "Arttu Välilä",
+          "team": "Lukko",
+          "h2h_str": "2+1=3",
+          "pts": 3,
+          "gp": 2
+        },
+        {
+          "name": "Henri Ikonen",
+          "team": "Lukko",
+          "h2h_str": "1+1=2",
+          "pts": 2,
+          "gp": 2
+        },
+        {
+          "name": "Leo Tuuva",
+          "team": "Lukko",
+          "h2h_str": "1+1=2",
+          "pts": 2,
+          "gp": 2
+        },
+        {
+          "name": "Jasu Mensonen",
+          "team": "Lukko",
+          "h2h_str": "0+2=2",
+          "pts": 2,
+          "gp": 2
+        },
+        {
+          "name": "Felix Robert",
+          "team": "Lukko",
+          "h2h_str": "2+0=2",
+          "pts": 2,
+          "gp": 2
+        }
+      ],
+      "top_pick": {
+        "name": "Aleksi Saarela",
+        "team": "Lukko",
+        "recent_str": "0+3=3",
+        "pts": 3,
+        "log": "Sport 0+1, KalPa 0+1, SaiPa 0+1",
+        "sog": 0,
+        "est_xg": 0.0,
+        "avg_toi": "0:00",
+        "h2h_str": "0+1=1",
+        "h2h_pts": 1,
+        "pick_score": 3.8
+      },
+      "ai_pick": "Nosto: Aleksi Saarela (Lukko) – viim. 3 ottelua 0+3=3, ixG 0.0, SOG 0, jääaika 0:00/o ja H2H 0+1=1 (indeksi 3.8)."
     },
     {
       "league": "Liiga",
       "matchup": "Pelicans vs Jukurit",
       "start_hel": "02.01. klo 17:00",
-      "hot_players": [],
-      "h2h_leaders": [],
-      "top_pick": null,
-      "ai_pick": "Ei 3+ pisteen ehdokkaita viimeisessä 3 ottelussa."
+      "hot_players": [
+        {
+          "name": "Andrej Sustr",
+          "team": "Jukurit",
+          "recent_str": "0+3=3",
+          "pts": 3,
+          "log": "Jokerit 0+1, SaiPa 0+1, Ässät 0+1",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+2=2",
+          "h2h_pts": 2,
+          "pick_score": 4.9
+        },
+        {
+          "name": "Roni Karvinen",
+          "team": "Pelicans",
+          "recent_str": "3+1=4",
+          "pts": 4,
+          "log": "K-Espoo 1+1, SaiPa 0+0, KalPa 2+0",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+1=1",
+          "h2h_pts": 1,
+          "pick_score": 4.7
+        },
+        {
+          "name": "Aidan Dudas",
+          "team": "Pelicans",
+          "recent_str": "2+3=5",
+          "pts": 5,
+          "log": "K-Espoo 1+1, SaiPa 1+0, KalPa 0+2",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0,
+          "pick_score": 4.5
+        },
+        {
+          "name": "Brett Stapley",
+          "team": "Pelicans",
+          "recent_str": "2+3=5",
+          "pts": 5,
+          "log": "K-Espoo 0+2, SaiPa 1+0, KalPa 1+1",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0,
+          "pick_score": 4.5
+        },
+        {
+          "name": "Jeremi Tammela",
+          "team": "Jukurit",
+          "recent_str": "2+3=5",
+          "pts": 5,
+          "log": "Jokerit 0+1, SaiPa 1+0, Ässät 1+2",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0,
+          "pick_score": 4.5
+        },
+        {
+          "name": "Linus Sjödin",
+          "team": "Jukurit",
+          "recent_str": "3+2=5",
+          "pts": 5,
+          "log": "Jokerit 1+1, SaiPa 2+0, Ässät 0+1",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0,
+          "pick_score": 4.5
+        },
+        {
+          "name": "Connor Ford",
+          "team": "Jukurit",
+          "recent_str": "3+0=3",
+          "pts": 3,
+          "log": "Jokerit 1+0, SaiPa 1+0, Ässät 1+0",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+1=1",
+          "h2h_pts": 1,
+          "pick_score": 3.8
+        },
+        {
+          "name": "Gabriel Fortier",
+          "team": "Pelicans",
+          "recent_str": "2+2=4",
+          "pts": 4,
+          "log": "K-Espoo 1+1, SaiPa 0+1, KalPa 1+0",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0,
+          "pick_score": 3.6
+        },
+        {
+          "name": "Jesper Olofsson",
+          "team": "Jukurit",
+          "recent_str": "1+3=4",
+          "pts": 4,
+          "log": "Jokerit 1+1, SaiPa 0+1, Ässät 0+1",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0,
+          "pick_score": 3.6
+        },
+        {
+          "name": "Antti Tyrväinen",
+          "team": "Pelicans",
+          "recent_str": "1+2=3",
+          "pts": 3,
+          "log": "K-Espoo 0+1, SaiPa 0+0, KalPa 1+1",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0,
+          "pick_score": 2.7
+        },
+        {
+          "name": "Liam Hawel",
+          "team": "Pelicans",
+          "recent_str": "1+2=3",
+          "pts": 3,
+          "log": "K-Espoo 1+1, SaiPa 0+0, KalPa 0+1",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0,
+          "pick_score": 2.7
+        }
+      ],
+      "h2h_leaders": [
+        {
+          "name": "Andrej Sustr",
+          "team": "Jukurit",
+          "h2h_str": "0+2=2",
+          "pts": 2,
+          "gp": 1
+        },
+        {
+          "name": "Alex Lintuniemi",
+          "team": "Jukurit",
+          "h2h_str": "1+0=1",
+          "pts": 1,
+          "gp": 1
+        },
+        {
+          "name": "Elias Koponen",
+          "team": "Jukurit",
+          "h2h_str": "1+0=1",
+          "pts": 1,
+          "gp": 1
+        },
+        {
+          "name": "Eemeli Saari",
+          "team": "Jukurit",
+          "h2h_str": "0+1=1",
+          "pts": 1,
+          "gp": 1
+        },
+        {
+          "name": "Jiro Frilander",
+          "team": "Jukurit",
+          "h2h_str": "0+1=1",
+          "pts": 1,
+          "gp": 1
+        }
+      ],
+      "top_pick": {
+        "name": "Andrej Sustr",
+        "team": "Jukurit",
+        "recent_str": "0+3=3",
+        "pts": 3,
+        "log": "Jokerit 0+1, SaiPa 0+1, Ässät 0+1",
+        "sog": 0,
+        "est_xg": 0.0,
+        "avg_toi": "0:00",
+        "h2h_str": "0+2=2",
+        "h2h_pts": 2,
+        "pick_score": 4.9
+      },
+      "ai_pick": "Nosto: Andrej Sustr (Jukurit) – viim. 3 ottelua 0+3=3, ixG 0.0, SOG 0, jääaika 0:00/o ja H2H 0+2=2 (indeksi 4.9)."
     },
     {
       "league": "Liiga",
       "matchup": "Ässät vs Sport",
       "start_hel": "02.01. klo 17:00",
-      "hot_players": [],
-      "h2h_leaders": [],
-      "top_pick": null,
-      "ai_pick": "Ei 3+ pisteen ehdokkaita viimeisessä 3 ottelussa."
+      "hot_players": [
+        {
+          "name": "Philip Granath",
+          "team": "Sport",
+          "recent_str": "0+5=5",
+          "pts": 5,
+          "log": "Tappara 0+2, Lukko 0+2, JYP 0+1",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+1=1",
+          "h2h_pts": 1,
+          "pick_score": 5.6
+        },
+        {
+          "name": "Alexandre Doucet",
+          "team": "Ässät",
+          "recent_str": "0+3=3",
+          "pts": 3,
+          "log": "K-Espoo 0+0, TPS 0+1, Jukurit 0+2",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "1+1=2",
+          "h2h_pts": 2,
+          "pick_score": 4.9
+        },
+        {
+          "name": "Carl Klingberg",
+          "team": "Ässät",
+          "recent_str": "2+2=4",
+          "pts": 4,
+          "log": "K-Espoo 0+0, TPS 1+0, Jukurit 1+2",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+1=1",
+          "h2h_pts": 1,
+          "pick_score": 4.7
+        },
+        {
+          "name": "Brett Harrison",
+          "team": "Sport",
+          "recent_str": "3+1=4",
+          "pts": 4,
+          "log": "Tappara 2+1, Lukko 0+0, JYP 1+0",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0,
+          "pick_score": 3.6
+        },
+        {
+          "name": "Miika Koivisto",
+          "team": "Sport",
+          "recent_str": "0+3=3",
+          "pts": 3,
+          "log": "Tappara 0+0, Lukko 0+2, JYP 0+1",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0,
+          "pick_score": 2.7
+        },
+        {
+          "name": "Luke Grainger",
+          "team": "Sport",
+          "recent_str": "1+2=3",
+          "pts": 3,
+          "log": "Tappara 0+1, Lukko 0+1, JYP 1+0",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0,
+          "pick_score": 2.7
+        }
+      ],
+      "h2h_leaders": [
+        {
+          "name": "Sakari Kostilainen",
+          "team": "Ässät",
+          "h2h_str": "2+1=3",
+          "pts": 3,
+          "gp": 2
+        },
+        {
+          "name": "Cameron Hillis",
+          "team": "Ässät",
+          "h2h_str": "1+2=3",
+          "pts": 3,
+          "gp": 2
+        },
+        {
+          "name": "Petteri Nikkilä",
+          "team": "Ässät",
+          "h2h_str": "0+2=2",
+          "pts": 2,
+          "gp": 2
+        },
+        {
+          "name": "Petteri Riihinen",
+          "team": "Ässät",
+          "h2h_str": "1+1=2",
+          "pts": 2,
+          "gp": 2
+        },
+        {
+          "name": "Johan Olofsson",
+          "team": "Ässät",
+          "h2h_str": "1+1=2",
+          "pts": 2,
+          "gp": 2
+        }
+      ],
+      "top_pick": {
+        "name": "Philip Granath",
+        "team": "Sport",
+        "recent_str": "0+5=5",
+        "pts": 5,
+        "log": "Tappara 0+2, Lukko 0+2, JYP 0+1",
+        "sog": 0,
+        "est_xg": 0.0,
+        "avg_toi": "0:00",
+        "h2h_str": "0+1=1",
+        "h2h_pts": 1,
+        "pick_score": 5.6
+      },
+      "ai_pick": "Nosto: Philip Granath (Sport) – viim. 3 ottelua 0+5=5, ixG 0.0, SOG 0, jääaika 0:00/o ja H2H 0+1=1 (indeksi 5.6)."
     },
     {
       "league": "Liiga",
       "matchup": "Jokerit vs KalPa",
       "start_hel": "02.01. klo 17:00",
-      "hot_players": [],
-      "h2h_leaders": [],
-      "top_pick": null,
-      "ai_pick": "Ei 3+ pisteen ehdokkaita viimeisessä 3 ottelussa."
+      "hot_players": [
+        {
+          "name": "Konsta Kapanen",
+          "team": "KalPa",
+          "recent_str": "0+3=3",
+          "pts": 3,
+          "log": "HIFK 0+0, Lukko 0+2, Pelicans 0+1",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "1+2=3",
+          "h2h_pts": 3,
+          "pick_score": 6.0
+        },
+        {
+          "name": "Joona Saarelainen",
+          "team": "KalPa",
+          "recent_str": "3+1=4",
+          "pts": 4,
+          "log": "HIFK 0+1, Lukko 3+0, Pelicans 0+0",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "1+1=2",
+          "h2h_pts": 2,
+          "pick_score": 5.8
+        },
+        {
+          "name": "Markus Hännikäinen",
+          "team": "Jokerit",
+          "recent_str": "1+3=4",
+          "pts": 4,
+          "log": "HPK 1+0, K-Espoo 0+2, KooKoo 0+1",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "1+0=1",
+          "h2h_pts": 1,
+          "pick_score": 4.7
+        },
+        {
+          "name": "Alexander Forslund",
+          "team": "Jokerit",
+          "recent_str": "2+2=4",
+          "pts": 4,
+          "log": "HPK 0+1, K-Espoo 2+0, KooKoo 0+1",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "1+0=1",
+          "h2h_pts": 1,
+          "pick_score": 4.7
+        },
+        {
+          "name": "Patrick Curry",
+          "team": "Jokerit",
+          "recent_str": "2+2=4",
+          "pts": 4,
+          "log": "HPK 1+1, K-Espoo 0+1, KooKoo 1+0",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0,
+          "pick_score": 3.6
+        },
+        {
+          "name": "Joonas Lyytinen",
+          "team": "KalPa",
+          "recent_str": "2+1=3",
+          "pts": 3,
+          "log": "HIFK 0+0, Lukko 0+1, Pelicans 2+0",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0,
+          "pick_score": 2.7
+        },
+        {
+          "name": "Aleksi Klemetti",
+          "team": "KalPa",
+          "recent_str": "1+2=3",
+          "pts": 3,
+          "log": "HIFK 0+0, Lukko 1+1, Pelicans 0+1",
+          "sog": 0,
+          "est_xg": 0.0,
+          "avg_toi": "0:00",
+          "h2h_str": "0+0=0",
+          "h2h_pts": 0,
+          "pick_score": 2.7
+        }
+      ],
+      "h2h_leaders": [
+        {
+          "name": "Jesper Piitulainen",
+          "team": "KalPa",
+          "h2h_str": "1+2=3",
+          "pts": 3,
+          "gp": 2
+        },
+        {
+          "name": "Konsta Kapanen",
+          "team": "KalPa",
+          "h2h_str": "1+2=3",
+          "pts": 3,
+          "gp": 2
+        },
+        {
+          "name": "Joona Saarelainen",
+          "team": "KalPa",
+          "h2h_str": "1+1=2",
+          "pts": 2,
+          "gp": 2
+        },
+        {
+          "name": "Hugo Gallet",
+          "team": "KalPa",
+          "h2h_str": "0+2=2",
+          "pts": 2,
+          "gp": 2
+        },
+        {
+          "name": "Cade Borchardt",
+          "team": "KalPa",
+          "h2h_str": "1+1=2",
+          "pts": 2,
+          "gp": 2
+        }
+      ],
+      "top_pick": {
+        "name": "Konsta Kapanen",
+        "team": "KalPa",
+        "recent_str": "0+3=3",
+        "pts": 3,
+        "log": "HIFK 0+0, Lukko 0+2, Pelicans 0+1",
+        "sog": 0,
+        "est_xg": 0.0,
+        "avg_toi": "0:00",
+        "h2h_str": "1+2=3",
+        "h2h_pts": 3,
+        "pick_score": 6.0
+      },
+      "ai_pick": "Nosto: Konsta Kapanen (KalPa) – viim. 3 ottelua 0+3=3, ixG 0.0, SOG 0, jääaika 0:00/o ja H2H 1+2=3 (indeksi 6.0)."
     }
   ],
   "liiga_note": ""
