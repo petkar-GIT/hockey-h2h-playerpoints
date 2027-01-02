@@ -488,6 +488,11 @@ def fetch_liiga_slate(now_hel: datetime, history: list[dict[str, Any]]) -> dict[
                     "iceTime",
                     "totalTimeOnIce",
                     "timeOnIceInSeconds",
+                    "timeOnIceTotal",
+                    "iceTimeTotal",
+                    "playingTime",
+                    "secondsOnIce",
+                    "time",
                 )
 
                 def to_seconds(val: Any) -> int:
