@@ -518,6 +518,9 @@ def main() -> None:
     now_hel = datetime.now(HELSINKI)
     cache = load_json(CACHE_PATH, {})
     liiga_history = load_json(LIIGA_HISTORY_PATH, list())
+    if not isinstance(liiga_history, list):
+        liiga_history = list()
+
 
     nhl_games = fetch_nhl_slate(now_hel, cache)
     liiga_payload = fetch_liiga_slate(now_hel, liiga_history)
