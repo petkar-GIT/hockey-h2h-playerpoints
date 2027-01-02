@@ -17,6 +17,7 @@ DATA_DIR = Path("data")
 CACHE_PATH = DATA_DIR / "boxscore_cache.json"
 LIIGA_HISTORY_PATH = DATA_DIR / "liiga_history.json"
 OUTPUT_PATH = DATA_DIR / "today.json"
+PICKS_PATH = DATA_DIR / "pick_history.json"
 
 NHL_BASE = "https://" + "api-web." + "nhle.com" + "/v1"
 LIIGA_GAMES_URL = os.getenv(
@@ -387,7 +388,7 @@ def fetch_nhl_slate(now_hel: datetime, cache: dict[str, Any]) -> list[dict[str, 
                 "start_hel": start_hel.strftime("%d.%m. klo %H:%M"),
                 **summary,
                 "ai_pick": build_game_ai_pick(f"{home} vs {away}", "NHL", summary["hot_players"]),
-
+                "game_id": str(g["id"]),
             }
         )
     return results
@@ -549,7 +550,7 @@ def fetch_liiga_slate(now_hel: datetime, history: list[dict[str, Any]]) -> dict[
             known_ids.add(gid)
 
         elif not ended and start_hel >= now_hel - timedelta(hours=1):
-            upcoming.append((start_hel, home, away))
+            upcoming.append((start_hel, home, away, gid))
 
     if not upcoming:
         return {"games": list(), "note": "Ei tulevia Liiga-otteluita haetussa erässä."}
@@ -562,7 +563,7 @@ def fetch_liiga_slate(now_hel: datetime, history: list[dict[str, Any]]) -> dict[
 
 
     results = list()
-    for start_hel, home, away in next_round:
+    for start_hel, home, away, gid in next_round:
         h_last3 = [g for g in history if home in (g["home"], g["away"])][-3:]
         a_last3 = [g for g in history if away in (g["home"], g["away"])][-3:]
         h2h_last3 = [g for g in history if {g["home"], g["away"]} == {home, away}][-3:]
@@ -574,9 +575,67 @@ def fetch_liiga_slate(now_hel: datetime, history: list[dict[str, Any]]) -> dict[
                 "start_hel": start_hel.strftime("%d.%m. klo %H:%M"),
                 **summary,
                 "ai_pick": build_game_ai_pick(f"{home} vs {away}", "Liiga", summary["hot_players"]),
+                "game_id": str(gid),
             }
         )
     return {"games": results, "note": ""}
+
+def update_pick_history(
+    history: list[dict[str, Any]],
+    nhl_games: list[dict[str, Any]],
+    liiga_games: list[dict[str, Any]],
+    nhl_cache: dict[str, Any],
+    liiga_history: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    by_key = {f"{r['league']}:{r['game_id']}": r for r in history}
+
+    for g in nhl_games + liiga_games:
+        pick = g.get("top_pick")
+        gid = str(g.get("game_id", ""))
+        if not pick or not gid:
+            continue
+        key = f"{g['league']}:{gid}"
+        if key not in by_key:
+            by_key[key] = {
+                "league": g["league"],
+                "game_id": gid,
+                "matchup": g["matchup"],
+                "start_hel": g["start_hel"],
+                "player_id": str(pick.get("player_id", "")),
+                "player_name": pick["name"],
+                "team": pick["team"],
+                "ai_pick": g.get("ai_pick", ""),
+                "status": "pending",
+                "result_str": "",
+            }
+
+    liiga_by_id = {str(x.get("game_id")): x for x in liiga_history}
+    for row in by_key.values():
+        if row["status"] != "pending":
+            continue
+        finished = (
+            nhl_cache.get(row["game_id"])
+            if row["league"] == "NHL"
+            else liiga_by_id.get(row["game_id"])
+        )
+        if not finished:
+            continue
+        players = finished.get("players", {})
+        p = players.get(row["player_id"]) or next(
+            (v for v in players.values() if v.get("name") == row["player_name"]),
+            None,
+        )
+        if not p:
+            row["status"] = "dnp"
+            row["result_str"] = "Ei kokoonpanossa"
+        else:
+            pts = int(p.get("points", 0))
+            row["status"] = "hit" if pts >= 1 else "miss"
+            row["result_str"] = f"{p.get('goals', 0)}+{p.get('assists', 0)}={pts}"
+
+    updated = list(by_key.values())
+    updated.reverse()
+    return updated
 
 
 def main() -> None:
@@ -585,13 +644,23 @@ def main() -> None:
     liiga_history = load_json(LIIGA_HISTORY_PATH, list())
     if not isinstance(liiga_history, list):
         liiga_history = list()
-
+    pick_history = load_json(PICKS_PATH, list())
+    if not isinstance(pick_history, list):
+        pick_history = list()
 
     nhl_games = fetch_nhl_slate(now_hel, cache)
     liiga_payload = fetch_liiga_slate(now_hel, liiga_history)
+    pick_history = update_pick_history(
+        pick_history,
+        nhl_games,
+        liiga_payload["games"],
+        cache,
+        liiga_history,
+    )
 
     save_json(CACHE_PATH, cache)
     save_json(LIIGA_HISTORY_PATH, liiga_history)
+    save_json(PICKS_PATH, pick_history)
     save_json(
         OUTPUT_PATH,
         {
@@ -599,6 +668,7 @@ def main() -> None:
             "nhl": nhl_games,
             "liiga": liiga_payload["games"],
             "liiga_note": liiga_payload["note"],
+            "picks": pick_history,
         },
     )
 
