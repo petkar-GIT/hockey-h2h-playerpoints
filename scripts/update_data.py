@@ -418,25 +418,60 @@ def fetch_liiga_slate(now_hel: datetime, history: list[dict[str, Any]]) -> dict[
 
         if ended and gid and gid not in known_ids:
             detail = get_json(f"{LIIGA_GAMES_URL}/{season_start}/{gid}")
+            game_obj = detail.get("game", detail)
             players: dict[str, dict[str, Any]] = {}
+
             for side_key, team_name in (("homeTeam", home), ("awayTeam", away)):
-                for p in detail.get(side_key, {}).get("players", list()):
+                side_obj = game_obj.get(side_key, {})
+                roster = side_obj.get("players") or detail.get(f"{side_key}Players") or list()
+                for p in roster:
                     pid = str(p.get("id", p.get("playerId", "")))
                     if not pid:
                         continue
-                    goals = int(p.get("goals", 0))
-                    assists = int(p.get("assists", 0))
-                    name = f"{p.get('firstName', '')} {p.get('lastName', '')}".strip() or pid
+                    name = (
+                        f"{p.get('firstName', '')} {p.get('lastName', '')}".strip()
+                        or str(p.get("name", pid))
+                    )
                     players[pid] = {
                         "player_id": pid,
                         "name": name,
                         "team": team_name,
-                        "goals": goals,
-                        "assists": assists,
-                        "points": goals + assists,
-                        "sog": int(p.get("shots", 0)),
-                        "toi_sec": int(p.get("timeOnIce", 0)),
+                        "goals": 0,
+                        "assists": 0,
+                        "points": 0,
+                        "sog": 0,
+                        "toi_sec": 0,
                     }
+
+                for ev in side_obj.get("goalEvents", list()):
+                    scorer = str(ev.get("scorerPlayerId", ""))
+                    if scorer in players:
+                        players[scorer]["goals"] += 1
+                    for a_key in ("assistantPlayerIds", "assistPlayerIds"):
+                        for apid in ev.get(a_key) or list():
+                            ap = str(apid)
+                            if ap in players:
+                                players[ap]["assists"] += 1
+                    for single_a in ("assist1PlayerId", "assist2PlayerId"):
+                        ap = str(ev.get(single_a, ""))
+                        if ap in players:
+                            players[ap]["assists"] += 1
+
+            try:
+                st = get_json(f"{LIIGA_GAMES_URL}/stats/{season_start}/{gid}")
+                for side_key in ("homeTeam", "awayTeam"):
+                    for period_row in st.get(side_key) or list():
+                        for ps in period_row.get("playerStats") or period_row.get("players") or list():
+                            pid = str(ps.get("playerId", ps.get("id", "")))
+                            if pid in players:
+                                players[pid]["sog"] += int(ps.get("shots", ps.get("shotsOnGoal", 0)) or 0)
+                                players[pid]["toi_sec"] += int(ps.get("timeOnIce", ps.get("toi", 0)) or 0)
+            except Exception:
+                pass
+
+            for row_p in players.values():
+                row_p["points"] = row_p["goals"] + row_p["assists"]
+
             history.append(
                 {
                     "game_id": gid,
@@ -447,6 +482,7 @@ def fetch_liiga_slate(now_hel: datetime, history: list[dict[str, Any]]) -> dict[
                 }
             )
             known_ids.add(gid)
+
         elif not ended and start_hel >= now_hel - timedelta(hours=1):
             upcoming.append((start_hel, home, away))
 
