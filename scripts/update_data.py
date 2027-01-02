@@ -392,7 +392,7 @@ def fetch_nhl_slate(now_hel: datetime, cache: dict[str, Any]) -> list[dict[str, 
         )
     return results
 def fetch_liiga_slate(now_hel: datetime, history: list[dict[str, Any]]) -> dict[str, Any]:
-    season_start = now_hel.year if now_hel.month >= 8 else now_hel.year - 1
+    season_start = now_hel.year +1 if now_hel.month >= 8 else now_hel.year
     try:
         raw_games = get_json(
             LIIGA_GAMES_URL,
