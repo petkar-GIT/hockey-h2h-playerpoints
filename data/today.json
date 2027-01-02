@@ -1,5 +1,5 @@
 {
-  "updated_at": "02.01.2027 klo 11:59 EET",
+  "updated_at": "02.01.2027 klo 12:35 EET",
   "nhl": [
     {
       "league": "NHL",
@@ -135,7 +135,8 @@
         "h2h_pts": 3,
         "pick_score": 18.0
       },
-      "ai_pick": "Nosto: L. Hutson (MTL) – viim. 3 ottelua 2+2=4, ixG 0.51, SOG 10, jääaika 25:39/o ja H2H 0+3=3 (indeksi 18.0)."
+      "ai_pick": "Nosto: L. Hutson (MTL) – viim. 3 ottelua 2+2=4, ixG 0.51, SOG 10, jääaika 25:39/o ja H2H 0+3=3 (indeksi 18.0).",
+      "game_id": "2026020656"
     },
     {
       "league": "NHL",
@@ -271,7 +272,8 @@
         "h2h_pts": 5,
         "pick_score": 23.7
       },
-      "ai_pick": "Nosto: C. McDavid (EDM) – viim. 3 ottelua 2+5=7, ixG 1.2, SOG 11, jääaika 24:01/o ja H2H 0+5=5 (indeksi 23.7)."
+      "ai_pick": "Nosto: C. McDavid (EDM) – viim. 3 ottelua 2+5=7, ixG 1.2, SOG 11, jääaika 24:01/o ja H2H 0+5=5 (indeksi 23.7).",
+      "game_id": "2026020655"
     },
     {
       "league": "NHL",
@@ -407,7 +409,8 @@
         "h2h_pts": 3,
         "pick_score": 21.7
       },
-      "ai_pick": "Nosto: T. Thompson (BUF) – viim. 3 ottelua 3+3=6, ixG 1.1, SOG 20, jääaika 20:00/o ja H2H 3+0=3 (indeksi 21.7)."
+      "ai_pick": "Nosto: T. Thompson (BUF) – viim. 3 ottelua 3+3=6, ixG 1.1, SOG 20, jääaika 20:00/o ja H2H 3+0=3 (indeksi 21.7).",
+      "game_id": "2026020657"
     },
     {
       "league": "NHL",
@@ -621,7 +624,8 @@
         "h2h_pts": 3,
         "pick_score": 19.1
       },
-      "ai_pick": "Nosto: A. Protas (WSH) – viim. 3 ottelua 4+3=7, ixG 0.94, SOG 11, jääaika 17:17/o ja H2H 2+1=3 (indeksi 19.1)."
+      "ai_pick": "Nosto: A. Protas (WSH) – viim. 3 ottelua 4+3=7, ixG 0.94, SOG 11, jääaika 17:17/o ja H2H 2+1=3 (indeksi 19.1).",
+      "game_id": "2026020658"
     },
     {
       "league": "NHL",
@@ -822,7 +826,8 @@
         "h2h_pts": 5,
         "pick_score": 18.8
       },
-      "ai_pick": "Nosto: F. Forsberg (NSH) – viim. 3 ottelua 1+2=3, ixG 0.78, SOG 9, jääaika 23:22/o ja H2H 2+3=5 (indeksi 18.8)."
+      "ai_pick": "Nosto: F. Forsberg (NSH) – viim. 3 ottelua 1+2=3, ixG 0.78, SOG 9, jääaika 23:22/o ja H2H 2+3=5 (indeksi 18.8).",
+      "game_id": "2026020659"
     },
     {
       "league": "NHL",
@@ -932,7 +937,8 @@
         "h2h_pts": 1,
         "pick_score": 13.7
       },
-      "ai_pick": "Nosto: C. Coyle (CBJ) – viim. 3 ottelua 3+1=4, ixG 0.86, SOG 6, jääaika 20:18/o ja H2H 1+0=1 (indeksi 13.7)."
+      "ai_pick": "Nosto: C. Coyle (CBJ) – viim. 3 ottelua 3+1=4, ixG 0.86, SOG 6, jääaika 20:18/o ja H2H 1+0=1 (indeksi 13.7).",
+      "game_id": "2026020660"
     },
     {
       "league": "NHL",
@@ -1042,7 +1048,8 @@
         "h2h_pts": 3,
         "pick_score": 20.1
       },
-      "ai_pick": "Nosto: Q. Hughes (MIN) – viim. 3 ottelua 3+2=5, ixG 0.36, SOG 14, jääaika 26:55/o ja H2H 0+3=3 (indeksi 20.1)."
+      "ai_pick": "Nosto: Q. Hughes (MIN) – viim. 3 ottelua 3+2=5, ixG 0.36, SOG 14, jääaika 26:55/o ja H2H 0+3=3 (indeksi 20.1).",
+      "game_id": "2026020661"
     },
     {
       "league": "NHL",
@@ -1178,7 +1185,8 @@
         "h2h_pts": 5,
         "pick_score": 18.1
       },
-      "ai_pick": "Nosto: M. Backlund (CGY) – viim. 3 ottelua 2+2=4, ixG 0.91, SOG 9, jääaika 17:29/o ja H2H 3+2=5 (indeksi 18.1)."
+      "ai_pick": "Nosto: M. Backlund (CGY) – viim. 3 ottelua 2+2=4, ixG 0.91, SOG 9, jääaika 17:29/o ja H2H 3+2=5 (indeksi 18.1).",
+      "game_id": "2026020662"
     },
     {
       "league": "NHL",
@@ -1314,7 +1322,8 @@
         "h2h_pts": 4,
         "pick_score": 17.9
       },
-      "ai_pick": "Nosto: W. Nylander (TOR) – viim. 3 ottelua 0+4=4, ixG 1.04, SOG 9, jääaika 19:49/o ja H2H 0+4=4 (indeksi 17.9)."
+      "ai_pick": "Nosto: W. Nylander (TOR) – viim. 3 ottelua 0+4=4, ixG 1.04, SOG 9, jääaika 19:49/o ja H2H 0+4=4 (indeksi 17.9).",
+      "game_id": "2026020663"
     },
     {
       "league": "NHL",
@@ -1424,7 +1433,8 @@
         "h2h_pts": 1,
         "pick_score": 21.9
       },
-      "ai_pick": "Nosto: W. Johnston (DAL) – viim. 3 ottelua 6+1=7, ixG 1.96, SOG 18, jääaika 22:32/o ja H2H 0+1=1 (indeksi 21.9)."
+      "ai_pick": "Nosto: W. Johnston (DAL) – viim. 3 ottelua 6+1=7, ixG 1.96, SOG 18, jääaika 22:32/o ja H2H 0+1=1 (indeksi 21.9).",
+      "game_id": "2026020664"
     },
     {
       "league": "NHL",
@@ -1534,7 +1544,8 @@
         "h2h_pts": 1,
         "pick_score": 15.7
       },
-      "ai_pick": "Nosto: A. Laferriere (LAK) – viim. 3 ottelua 2+2=4, ixG 1.37, SOG 11, jääaika 20:10/o ja H2H 0+1=1 (indeksi 15.7)."
+      "ai_pick": "Nosto: A. Laferriere (LAK) – viim. 3 ottelua 2+2=4, ixG 1.37, SOG 11, jääaika 20:10/o ja H2H 0+1=1 (indeksi 15.7).",
+      "game_id": "2026020665"
     },
     {
       "league": "NHL",
@@ -1631,7 +1642,8 @@
         "h2h_pts": 4,
         "pick_score": 14.6
       },
-      "ai_pick": "Nosto: L. Cooley (UTA) – viim. 3 ottelua 1+2=3, ixG 0.49, SOG 5, jääaika 18:03/o ja H2H 0+4=4 (indeksi 14.6)."
+      "ai_pick": "Nosto: L. Cooley (UTA) – viim. 3 ottelua 1+2=3, ixG 0.49, SOG 5, jääaika 18:03/o ja H2H 0+4=4 (indeksi 14.6).",
+      "game_id": "2026020666"
     },
     {
       "league": "NHL",
@@ -1780,7 +1792,8 @@
         "h2h_pts": 4,
         "pick_score": 18.8
       },
-      "ai_pick": "Nosto: N. MacKinnon (COL) – viim. 3 ottelua 3+2=5, ixG 0.87, SOG 10, jääaika 19:44/o ja H2H 1+3=4 (indeksi 18.8)."
+      "ai_pick": "Nosto: N. MacKinnon (COL) – viim. 3 ottelua 3+2=5, ixG 0.87, SOG 10, jääaika 19:44/o ja H2H 1+3=4 (indeksi 18.8).",
+      "game_id": "2026020667"
     },
     {
       "league": "NHL",
@@ -1864,7 +1877,8 @@
         "h2h_pts": 0,
         "pick_score": 12.2
       },
-      "ai_pick": "Nosto: J. Eberle (SEA) – viim. 3 ottelua 2+1=3, ixG 1.16, SOG 9, jääaika 17:44/o ja H2H 0+0=0 (indeksi 12.2)."
+      "ai_pick": "Nosto: J. Eberle (SEA) – viim. 3 ottelua 2+1=3, ixG 1.16, SOG 9, jääaika 17:44/o ja H2H 0+0=0 (indeksi 12.2).",
+      "game_id": "2026020668"
     }
   ],
   "liiga": [
@@ -2093,7 +2107,8 @@
         "h2h_pts": 1,
         "pick_score": 12.5
       },
-      "ai_pick": "Nosto: Joachim Blichfeld (Tappara) – viim. 3 ottelua 1+2=3, ixG 2.1, SOG 21, jääaika 0:00/o ja H2H 0+1=1 (indeksi 12.5)."
+      "ai_pick": "Nosto: Joachim Blichfeld (Tappara) – viim. 3 ottelua 1+2=3, ixG 2.1, SOG 21, jääaika 0:00/o ja H2H 0+1=1 (indeksi 12.5).",
+      "game_id": "2701589"
     },
     {
       "league": "Liiga",
@@ -2203,7 +2218,8 @@
         "h2h_pts": 2,
         "pick_score": 16.9
       },
-      "ai_pick": "Nosto: Lukas Wernblom (TPS) – viim. 3 ottelua 1+7=8, ixG 1.8, SOG 18, jääaika 0:00/o ja H2H 1+1=2 (indeksi 16.9)."
+      "ai_pick": "Nosto: Lukas Wernblom (TPS) – viim. 3 ottelua 1+7=8, ixG 1.8, SOG 18, jääaika 0:00/o ja H2H 1+1=2 (indeksi 16.9).",
+      "game_id": "2701584"
     },
     {
       "league": "Liiga",
@@ -2352,7 +2368,8 @@
         "h2h_pts": 0,
         "pick_score": 21.2
       },
-      "ai_pick": "Nosto: Leevi Tukiainen (JYP) – viim. 3 ottelua 3+3=6, ixG 3.8, SOG 38, jääaika 0:00/o ja H2H 0+0=0 (indeksi 21.2)."
+      "ai_pick": "Nosto: Leevi Tukiainen (JYP) – viim. 3 ottelua 3+3=6, ixG 3.8, SOG 38, jääaika 0:00/o ja H2H 0+0=0 (indeksi 21.2).",
+      "game_id": "2701585"
     },
     {
       "league": "Liiga",
@@ -2436,7 +2453,8 @@
         "h2h_pts": 0,
         "pick_score": 8.5
       },
-      "ai_pick": "Nosto: Renars Krastenbergs (HPK) – viim. 3 ottelua 2+1=3, ixG 1.4, SOG 14, jääaika 0:00/o ja H2H 0+0=0 (indeksi 8.5)."
+      "ai_pick": "Nosto: Renars Krastenbergs (HPK) – viim. 3 ottelua 2+1=3, ixG 1.4, SOG 14, jääaika 0:00/o ja H2H 0+0=0 (indeksi 8.5).",
+      "game_id": "2701586"
     },
     {
       "league": "Liiga",
@@ -2507,7 +2525,8 @@
         "h2h_pts": 1,
         "pick_score": 7.6
       },
-      "ai_pick": "Nosto: Aleksi Saarela (Lukko) – viim. 3 ottelua 0+3=3, ixG 0.9, SOG 9, jääaika 0:00/o ja H2H 0+1=1 (indeksi 7.6)."
+      "ai_pick": "Nosto: Aleksi Saarela (Lukko) – viim. 3 ottelua 0+3=3, ixG 0.9, SOG 9, jääaika 0:00/o ja H2H 0+1=1 (indeksi 7.6).",
+      "game_id": "2701587"
     },
     {
       "league": "Liiga",
@@ -2708,7 +2727,8 @@
         "h2h_pts": 1,
         "pick_score": 11.3
       },
-      "ai_pick": "Nosto: Connor Ford (Jukurit) – viim. 3 ottelua 3+0=3, ixG 1.8, SOG 18, jääaika 0:00/o ja H2H 0+1=1 (indeksi 11.3)."
+      "ai_pick": "Nosto: Connor Ford (Jukurit) – viim. 3 ottelua 3+0=3, ixG 1.8, SOG 18, jääaika 0:00/o ja H2H 0+1=1 (indeksi 11.3).",
+      "game_id": "2701588"
     },
     {
       "league": "Liiga",
@@ -2844,7 +2864,8 @@
         "h2h_pts": 2,
         "pick_score": 9.5
       },
-      "ai_pick": "Nosto: Alexandre Doucet (Ässät) – viim. 3 ottelua 0+3=3, ixG 1.1, SOG 11, jääaika 0:00/o ja H2H 1+1=2 (indeksi 9.5)."
+      "ai_pick": "Nosto: Alexandre Doucet (Ässät) – viim. 3 ottelua 0+3=3, ixG 1.1, SOG 11, jääaika 0:00/o ja H2H 1+1=2 (indeksi 9.5).",
+      "game_id": "2701590"
     },
     {
       "league": "Liiga",
@@ -2993,8 +3014,275 @@
         "h2h_pts": 1,
         "pick_score": 12.2
       },
-      "ai_pick": "Nosto: Markus Hännikäinen (Jokerit) – viim. 3 ottelua 1+3=4, ixG 1.8, SOG 18, jääaika 0:00/o ja H2H 1+0=1 (indeksi 12.2)."
+      "ai_pick": "Nosto: Markus Hännikäinen (Jokerit) – viim. 3 ottelua 1+3=4, ixG 1.8, SOG 18, jääaika 0:00/o ja H2H 1+0=1 (indeksi 12.2).",
+      "game_id": "2701591"
     }
   ],
-  "liiga_note": ""
+  "liiga_note": "",
+  "picks": [
+    {
+      "league": "Liiga",
+      "game_id": "2701591",
+      "matchup": "Jokerit vs KalPa",
+      "start_hel": "02.01. klo 17:00",
+      "player_id": "",
+      "player_name": "Markus Hännikäinen",
+      "team": "Jokerit",
+      "ai_pick": "Nosto: Markus Hännikäinen (Jokerit) – viim. 3 ottelua 1+3=4, ixG 1.8, SOG 18, jääaika 0:00/o ja H2H 1+0=1 (indeksi 12.2).",
+      "status": "pending",
+      "result_str": ""
+    },
+    {
+      "league": "Liiga",
+      "game_id": "2701590",
+      "matchup": "Ässät vs Sport",
+      "start_hel": "02.01. klo 17:00",
+      "player_id": "",
+      "player_name": "Alexandre Doucet",
+      "team": "Ässät",
+      "ai_pick": "Nosto: Alexandre Doucet (Ässät) – viim. 3 ottelua 0+3=3, ixG 1.1, SOG 11, jääaika 0:00/o ja H2H 1+1=2 (indeksi 9.5).",
+      "status": "pending",
+      "result_str": ""
+    },
+    {
+      "league": "Liiga",
+      "game_id": "2701588",
+      "matchup": "Pelicans vs Jukurit",
+      "start_hel": "02.01. klo 17:00",
+      "player_id": "",
+      "player_name": "Connor Ford",
+      "team": "Jukurit",
+      "ai_pick": "Nosto: Connor Ford (Jukurit) – viim. 3 ottelua 3+0=3, ixG 1.8, SOG 18, jääaika 0:00/o ja H2H 0+1=1 (indeksi 11.3).",
+      "status": "pending",
+      "result_str": ""
+    },
+    {
+      "league": "Liiga",
+      "game_id": "2701587",
+      "matchup": "Lukko vs KooKoo",
+      "start_hel": "02.01. klo 17:00",
+      "player_id": "",
+      "player_name": "Aleksi Saarela",
+      "team": "Lukko",
+      "ai_pick": "Nosto: Aleksi Saarela (Lukko) – viim. 3 ottelua 0+3=3, ixG 0.9, SOG 9, jääaika 0:00/o ja H2H 0+1=1 (indeksi 7.6).",
+      "status": "pending",
+      "result_str": ""
+    },
+    {
+      "league": "Liiga",
+      "game_id": "2701586",
+      "matchup": "Kärpät vs HPK",
+      "start_hel": "02.01. klo 17:00",
+      "player_id": "",
+      "player_name": "Renars Krastenbergs",
+      "team": "HPK",
+      "ai_pick": "Nosto: Renars Krastenbergs (HPK) – viim. 3 ottelua 2+1=3, ixG 1.4, SOG 14, jääaika 0:00/o ja H2H 0+0=0 (indeksi 8.5).",
+      "status": "pending",
+      "result_str": ""
+    },
+    {
+      "league": "Liiga",
+      "game_id": "2701585",
+      "matchup": "K-Espoo vs JYP",
+      "start_hel": "02.01. klo 17:00",
+      "player_id": "",
+      "player_name": "Leevi Tukiainen",
+      "team": "JYP",
+      "ai_pick": "Nosto: Leevi Tukiainen (JYP) – viim. 3 ottelua 3+3=6, ixG 3.8, SOG 38, jääaika 0:00/o ja H2H 0+0=0 (indeksi 21.2).",
+      "status": "pending",
+      "result_str": ""
+    },
+    {
+      "league": "Liiga",
+      "game_id": "2701584",
+      "matchup": "Ilves vs TPS",
+      "start_hel": "02.01. klo 17:00",
+      "player_id": "",
+      "player_name": "Lukas Wernblom",
+      "team": "TPS",
+      "ai_pick": "Nosto: Lukas Wernblom (TPS) – viim. 3 ottelua 1+7=8, ixG 1.8, SOG 18, jääaika 0:00/o ja H2H 1+1=2 (indeksi 16.9).",
+      "status": "pending",
+      "result_str": ""
+    },
+    {
+      "league": "Liiga",
+      "game_id": "2701589",
+      "matchup": "HIFK vs Tappara",
+      "start_hel": "02.01. klo 16:00",
+      "player_id": "",
+      "player_name": "Joachim Blichfeld",
+      "team": "Tappara",
+      "ai_pick": "Nosto: Joachim Blichfeld (Tappara) – viim. 3 ottelua 1+2=3, ixG 2.1, SOG 21, jääaika 0:00/o ja H2H 0+1=1 (indeksi 12.5).",
+      "status": "pending",
+      "result_str": ""
+    },
+    {
+      "league": "NHL",
+      "game_id": "2026020668",
+      "matchup": "SEA vs NYI",
+      "start_hel": "03.01. klo 05:00",
+      "player_id": "",
+      "player_name": "J. Eberle",
+      "team": "SEA",
+      "ai_pick": "Nosto: J. Eberle (SEA) – viim. 3 ottelua 2+1=3, ixG 1.16, SOG 9, jääaika 17:44/o ja H2H 0+0=0 (indeksi 12.2).",
+      "status": "pending",
+      "result_str": ""
+    },
+    {
+      "league": "NHL",
+      "game_id": "2026020667",
+      "matchup": "VGK vs COL",
+      "start_hel": "03.01. klo 05:00",
+      "player_id": "",
+      "player_name": "N. MacKinnon",
+      "team": "COL",
+      "ai_pick": "Nosto: N. MacKinnon (COL) – viim. 3 ottelua 3+2=5, ixG 0.87, SOG 10, jääaika 19:44/o ja H2H 1+3=4 (indeksi 18.8).",
+      "status": "pending",
+      "result_str": ""
+    },
+    {
+      "league": "NHL",
+      "game_id": "2026020666",
+      "matchup": "UTA vs VAN",
+      "start_hel": "03.01. klo 05:00",
+      "player_id": "",
+      "player_name": "L. Cooley",
+      "team": "UTA",
+      "ai_pick": "Nosto: L. Cooley (UTA) – viim. 3 ottelua 1+2=3, ixG 0.49, SOG 5, jääaika 18:03/o ja H2H 0+4=4 (indeksi 14.6).",
+      "status": "pending",
+      "result_str": ""
+    },
+    {
+      "league": "NHL",
+      "game_id": "2026020665",
+      "matchup": "LAK vs NJD",
+      "start_hel": "03.01. klo 04:00",
+      "player_id": "",
+      "player_name": "A. Laferriere",
+      "team": "LAK",
+      "ai_pick": "Nosto: A. Laferriere (LAK) – viim. 3 ottelua 2+2=4, ixG 1.37, SOG 11, jääaika 20:10/o ja H2H 0+1=1 (indeksi 15.7).",
+      "status": "pending",
+      "result_str": ""
+    },
+    {
+      "league": "NHL",
+      "game_id": "2026020664",
+      "matchup": "DAL vs CHI",
+      "start_hel": "03.01. klo 03:00",
+      "player_id": "",
+      "player_name": "W. Johnston",
+      "team": "DAL",
+      "ai_pick": "Nosto: W. Johnston (DAL) – viim. 3 ottelua 6+1=7, ixG 1.96, SOG 18, jääaika 22:32/o ja H2H 0+1=1 (indeksi 21.9).",
+      "status": "pending",
+      "result_str": ""
+    },
+    {
+      "league": "NHL",
+      "game_id": "2026020663",
+      "matchup": "SJS vs TOR",
+      "start_hel": "03.01. klo 02:00",
+      "player_id": "",
+      "player_name": "W. Nylander",
+      "team": "TOR",
+      "ai_pick": "Nosto: W. Nylander (TOR) – viim. 3 ottelua 0+4=4, ixG 1.04, SOG 9, jääaika 19:49/o ja H2H 0+4=4 (indeksi 17.9).",
+      "status": "pending",
+      "result_str": ""
+    },
+    {
+      "league": "NHL",
+      "game_id": "2026020662",
+      "matchup": "WPG vs CGY",
+      "start_hel": "03.01. klo 02:00",
+      "player_id": "",
+      "player_name": "M. Backlund",
+      "team": "CGY",
+      "ai_pick": "Nosto: M. Backlund (CGY) – viim. 3 ottelua 2+2=4, ixG 0.91, SOG 9, jääaika 17:29/o ja H2H 3+2=5 (indeksi 18.1).",
+      "status": "pending",
+      "result_str": ""
+    },
+    {
+      "league": "NHL",
+      "game_id": "2026020661",
+      "matchup": "MIN vs STL",
+      "start_hel": "03.01. klo 02:00",
+      "player_id": "",
+      "player_name": "Q. Hughes",
+      "team": "MIN",
+      "ai_pick": "Nosto: Q. Hughes (MIN) – viim. 3 ottelua 3+2=5, ixG 0.36, SOG 14, jääaika 26:55/o ja H2H 0+3=3 (indeksi 20.1).",
+      "status": "pending",
+      "result_str": ""
+    },
+    {
+      "league": "NHL",
+      "game_id": "2026020660",
+      "matchup": "CBJ vs BOS",
+      "start_hel": "03.01. klo 02:00",
+      "player_id": "",
+      "player_name": "C. Coyle",
+      "team": "CBJ",
+      "ai_pick": "Nosto: C. Coyle (CBJ) – viim. 3 ottelua 3+1=4, ixG 0.86, SOG 6, jääaika 20:18/o ja H2H 1+0=1 (indeksi 13.7).",
+      "status": "pending",
+      "result_str": ""
+    },
+    {
+      "league": "NHL",
+      "game_id": "2026020659",
+      "matchup": "CAR vs NSH",
+      "start_hel": "03.01. klo 02:00",
+      "player_id": "",
+      "player_name": "F. Forsberg",
+      "team": "NSH",
+      "ai_pick": "Nosto: F. Forsberg (NSH) – viim. 3 ottelua 1+2=3, ixG 0.78, SOG 9, jääaika 23:22/o ja H2H 2+3=5 (indeksi 18.8).",
+      "status": "pending",
+      "result_str": ""
+    },
+    {
+      "league": "NHL",
+      "game_id": "2026020658",
+      "matchup": "WSH vs OTT",
+      "start_hel": "03.01. klo 02:00",
+      "player_id": "",
+      "player_name": "A. Protas",
+      "team": "WSH",
+      "ai_pick": "Nosto: A. Protas (WSH) – viim. 3 ottelua 4+3=7, ixG 0.94, SOG 11, jääaika 17:17/o ja H2H 2+1=3 (indeksi 19.1).",
+      "status": "pending",
+      "result_str": ""
+    },
+    {
+      "league": "NHL",
+      "game_id": "2026020657",
+      "matchup": "TBL vs BUF",
+      "start_hel": "03.01. klo 02:00",
+      "player_id": "",
+      "player_name": "T. Thompson",
+      "team": "BUF",
+      "ai_pick": "Nosto: T. Thompson (BUF) – viim. 3 ottelua 3+3=6, ixG 1.1, SOG 20, jääaika 20:00/o ja H2H 3+0=3 (indeksi 21.7).",
+      "status": "pending",
+      "result_str": ""
+    },
+    {
+      "league": "NHL",
+      "game_id": "2026020655",
+      "matchup": "DET vs EDM",
+      "start_hel": "02.01. klo 22:30",
+      "player_id": "",
+      "player_name": "C. McDavid",
+      "team": "EDM",
+      "ai_pick": "Nosto: C. McDavid (EDM) – viim. 3 ottelua 2+5=7, ixG 1.2, SOG 11, jääaika 24:01/o ja H2H 0+5=5 (indeksi 23.7).",
+      "status": "pending",
+      "result_str": ""
+    },
+    {
+      "league": "NHL",
+      "game_id": "2026020656",
+      "matchup": "FLA vs MTL",
+      "start_hel": "02.01. klo 20:00",
+      "player_id": "",
+      "player_name": "L. Hutson",
+      "team": "MTL",
+      "ai_pick": "Nosto: L. Hutson (MTL) – viim. 3 ottelua 2+2=4, ixG 0.51, SOG 10, jääaika 25:39/o ja H2H 0+3=3 (indeksi 18.0).",
+      "status": "pending",
+      "result_str": ""
+    }
+  ]
 }
